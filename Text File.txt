@@ -1,0 +1,81 @@
+𝑱𝑨𝑽𝑨𝑺𝑪𝑹𝑰𝑷𝑻 𝑴𝑨𝑺𝑻𝑬𝑹𝒀 — 𝑭𝒓𝒐𝒎 𝑩𝒆𝒈𝒊𝒏𝒏𝒆𝒓 𝒕𝒐 𝑨𝒅𝒗𝒂𝒏𝒄𝒆𝒅
+
+A complete, structured, and hands-on JavaScript learning journey covering the fundamentals, intermediate concepts, and advanced programming techniques.
+
+This repository documents my step-by-step journey of learning JavaScript from the ground up, with practical examples, chapter-wise source code, exercises, notes, and real-world projects.
+
+**🎯 Learning Objectives**
+- Build a strong foundation in JavaScript programming.
+- Understand programming logic, syntax, and problem-solving.
+- Develop interactive and dynamic web applications.
+- Master modern JavaScript (ES6+) and advanced concepts.
+- Gain practical development skills through real-world projects.
+
+**📚 Course Curriculum — 32 Chapters**
+
+**LEVEL 01 — FUNDAMENTALS**
+01. Introduction, Variables & Data Types
+02. Statements, Syntax & Comments
+03. Operators
+04. Type Conversion & Type Coercion
+05. Conditional Statements
+06. Loops
+07. Break, Continue & Nested Loops
+08. Functions & Parameters
+09. Return, Scope & Arrow Functions
+10. Strings & String Methods
+11. Numbers, Math & Random
+12. Arrays & Array Methods
+13. Objects & Object Methods
+
+**LEVEL 02 — INTERMEDIATE JAVASCRIPT**
+14. DOM (Document Object Model)
+15. DOM Manipulation & HTML Elements
+16. Events & Event Handling
+17. Form Validation
+18. ES6+ Modern JavaScript
+19. Destructuring, Spread & Rest Operators
+20. Map, Set & Advanced Array Methods
+21. Date, Time & Timers
+22. Error Handling & Debugging
+
+**LEVEL 03 — ADVANCED JAVASCRIPT**
+23. Execution Context, Hoisting & Call Stack
+24. Scope Chain & Closures
+25. Higher-Order Functions & Callbacks
+26. This, Bind, Call & Apply
+27. Prototypes & Prototype Chain
+28. Classes, Constructors & Inheritance
+29. Asynchronous JavaScript
+30. Promises, Async/Await & Fetch API
+31. Modules, JSON & Local Storage
+32. Advanced Concepts & Best Practices
+
+**🛠️ Practical Projects**
+- Calculator
+- Digital Clock
+- To-Do List Application
+- Form Validation System
+- Weather Application using API
+- Quiz Application
+- Expense Tracker
+- Interactive Dashboard
+
+**💻 Development Environment**
+- Operating System: Fedora Linux
+- Code Editor: Visual Studio Code
+- Languages: HTML5, CSS3 & JavaScript
+- Version Control: Git & GitHub
+- Browser: Google Chrome
+
+**📂 Repository Structure**
+
+Each chapter will contain organized source code, practical examples, and learning exercises. HTML and JavaScript files will be maintained separately wherever appropriate.
+
+**📈 Learning Philosophy**
+
+Learn → Understand → Practice → Debug → Build.
+
+The goal is not simply to memorize syntax, but to understand how JavaScript works, write clean and maintainable code, solve problems independently, and gradually become capable of building real-world applications.
+
+*This repository is a continuously evolving record of my programming journey, from the very first line of code to advanced JavaScript development.*
