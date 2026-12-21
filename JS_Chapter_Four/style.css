@@ -1,0 +1,550 @@
+
+/* ============================================================
+   JAVASCRIPT MASTERY
+   DAY 02 | CHAPTER 04
+   TYPE CONVERSION & TYPE COERCION
+   ============================================================ */
+
+
+/* ============================================================
+   01. CSS RESET
+   ============================================================ */
+
+/* Remove default browser spacing */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   02. ROOT VARIABLES
+   ============================================================ */
+
+/* Store reusable design values */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+
+    --background: #f1f5f9;
+    --card-background: #ffffff;
+
+    --text-color: #1e293b;
+    --muted-color: #64748b;
+
+    --border-color: #e2e8f0;
+
+    --code-background: #0f172a;
+    --code-color: #e2e8f0;
+
+    --success-background: #ecfdf5;
+    --success-color: #065f46;
+
+    --warning-background: #fff7ed;
+    --warning-color: #9a3412;
+
+    --radius: 12px;
+}
+
+
+/* ============================================================
+   03. BODY
+   ============================================================ */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: var(--background);
+
+    color: var(--text-color);
+
+    line-height: 1.8;
+
+    font-size: 16px;
+}
+
+
+/* ============================================================
+   04. CONTAINER
+   ============================================================ */
+
+.container {
+    width: 90%;
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   05. HEADER
+   ============================================================ */
+
+.header {
+    background: linear-gradient(
+        135deg,
+        #172554,
+        #1d4ed8
+    );
+
+    color: white;
+
+    padding: 60px 20px;
+
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+.day-label {
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    color: #bfdbfe;
+
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    font-size: 42px;
+
+    margin-bottom: 10px;
+}
+
+.header h2 {
+    font-size: 25px;
+
+    font-weight: normal;
+
+    margin-bottom: 15px;
+}
+
+.header-description {
+    color: #dbeafe;
+}
+
+
+/* ============================================================
+   06. CARD
+   ============================================================ */
+
+.card {
+    background-color: var(--card-background);
+
+    padding: 30px;
+
+    border-radius: var(--radius);
+
+    border: 1px solid var(--border-color);
+
+    margin-bottom: 25px;
+
+    box-shadow: 0 4px 15px #00000005;
+}
+
+
+/* ============================================================
+   07. HEADINGS
+   ============================================================ */
+
+h2 {
+    font-size: 25px;
+
+    color: var(--primary-dark);
+
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 19px;
+
+    color: #334155;
+
+    margin-top: 25px;
+
+    margin-bottom: 12px;
+}
+
+
+/* ============================================================
+   08. PARAGRAPHS
+   ============================================================ */
+
+p {
+    margin-bottom: 15px;
+}
+
+
+/* ============================================================
+   09. LISTS
+   ============================================================ */
+
+ul {
+    padding-left: 25px;
+
+    margin-bottom: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+
+/* ============================================================
+   10. CHAPTER INDEX
+   ============================================================ */
+
+.chapter-index {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+    );
+
+    gap: 10px;
+}
+
+.chapter-index a {
+    display: block;
+
+    text-decoration: none;
+
+    color: var(--primary-dark);
+
+    background-color: #eff6ff;
+
+    padding: 12px 15px;
+
+    border-radius: 7px;
+
+    border: 1px solid #dbeafe;
+
+    transition: 0.2s;
+}
+
+.chapter-index a:hover {
+    background-color: var(--primary);
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* ============================================================
+   11. TOPIC NUMBER
+   ============================================================ */
+
+.topic-number {
+    display: inline-block;
+
+    background-color: #dbeafe;
+
+    color: #1d4ed8;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 15px;
+}
+
+
+/* ============================================================
+   12. CODE BLOCK
+   ============================================================ */
+
+pre {
+    background-color: var(--code-background);
+
+    color: var(--code-color);
+
+    padding: 22px;
+
+    border-radius: 8px;
+
+    margin: 20px 0;
+
+    overflow-x: auto;
+
+    border: 1px solid #334155;
+}
+
+pre code {
+    font-family: "Courier New", monospace;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    white-space: pre;
+}
+
+
+/* ============================================================
+   13. NOTES
+   ============================================================ */
+
+.note {
+    background-color: var(--warning-background);
+
+    color: var(--warning-color);
+
+    padding: 18px;
+
+    border-left: 5px solid #f97316;
+
+    border-radius: 7px;
+
+    margin: 20px 0;
+}
+
+
+/* ============================================================
+   14. OUTPUT BOX
+   ============================================================ */
+
+.output {
+    background-color: var(--success-background);
+
+    color: var(--success-color);
+
+    border: 1px solid #a7f3d0;
+
+    padding: 20px;
+
+    border-radius: 8px;
+
+    margin-top: 20px;
+
+    overflow-wrap: anywhere;
+}
+
+.output strong {
+    color: #064e3b;
+}
+
+.output:empty {
+    display: none;
+}
+
+
+/* ============================================================
+   15. PLAYGROUND
+   ============================================================ */
+
+.playground {
+    border: 2px solid #93c5fd;
+
+    background-color: #f8fbff;
+}
+
+.playground label {
+    display: block;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.playground input {
+    width: 100%;
+
+    padding: 15px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    margin-bottom: 15px;
+}
+
+.playground input:focus {
+    outline: 2px solid #93c5fd;
+
+    border-color: var(--primary);
+}
+
+
+/* ============================================================
+   16. BUTTONS
+   ============================================================ */
+
+button {
+    background-color: var(--primary);
+
+    color: white;
+
+    border: none;
+
+    padding: 13px 20px;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    margin-right: 8px;
+
+    margin-bottom: 10px;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: var(--primary-dark);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.secondary-button {
+    background-color: #475569;
+}
+
+.secondary-button:hover {
+    background-color: #334155;
+}
+
+
+/* ============================================================
+   17. DEMO OUTPUT
+   ============================================================ */
+
+.demo-output {
+    min-height: 100px;
+
+    white-space: normal;
+
+    line-height: 2;
+}
+
+.demo-output strong {
+    color: #064e3b;
+}
+
+
+/* ============================================================
+   18. SUMMARY
+   ============================================================ */
+
+.summary {
+    background-color: #eff6ff;
+
+    border-left: 5px solid var(--primary);
+}
+
+
+/* ============================================================
+   19. FOOTER
+   ============================================================ */
+
+.footer {
+    background-color: #172554;
+
+    color: #cbd5e1;
+
+    text-align: center;
+
+    padding: 30px 15px;
+
+    margin-top: 40px;
+}
+
+.footer p {
+    margin-bottom: 5px;
+}
+
+
+/* ============================================================
+   20. RESPONSIVE DESIGN
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 95%;
+    }
+
+    .header {
+        padding: 40px 15px;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+
+    .header h2 {
+        font-size: 21px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    pre {
+        padding: 15px;
+    }
+
+    pre code {
+        font-size: 13px;
+    }
+
+    .chapter-index {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ============================================================
+   21. SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .header h2 {
+        font-size: 18px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+}
+
+
+/* ============================================================
+   END OF CSS
+   ============================================================ */

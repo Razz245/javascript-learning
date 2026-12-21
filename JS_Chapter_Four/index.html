@@ -1,0 +1,1562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JavaScript Chapter 04 - Complete Study Chart</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #eef2f7;
+            color: #202938;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        header {
+            text-align: center;
+            padding: 25px 10px;
+            background: #eaf2ff;
+            border-radius: 10px;
+        }
+
+        header h1 {
+            color: #174b91;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #52657e;
+        }
+
+        h2 {
+            color: #174b91;
+            margin-top: 45px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #dce5f0;
+        }
+
+        h3 {
+            color: #274d77;
+            margin-top: 25px;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        .chapter-label {
+            color: #2467ad;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .intro {
+            font-size: 17px;
+        }
+
+        .note {
+            padding: 15px;
+            margin: 18px 0;
+            background: #fff7df;
+            border-left: 4px solid #e6a700;
+            border-radius: 5px;
+        }
+
+        .info {
+            padding: 15px;
+            margin: 18px 0;
+            background: #eaf4ff;
+            border-left: 4px solid #2878ce;
+            border-radius: 5px;
+        }
+
+        .success {
+            padding: 15px;
+            margin: 18px 0;
+            background: #eaf8ee;
+            border-left: 4px solid #23964b;
+            border-radius: 5px;
+        }
+
+        .code-example {
+            background: #182333;
+            color: #e6edf3;
+            padding: 17px;
+            border-radius: 7px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: monospace;
+            line-height: 1.6;
+        }
+
+        code {
+            background: #eaf0f7;
+            color: #a02d47;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .code-example code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .output {
+            background: #f0f7ff;
+            border: 1px solid #d4e5f8;
+            padding: 14px;
+            border-radius: 6px;
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .output strong {
+            color: #175b9d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+        }
+
+        th, td {
+            padding: 11px;
+            border: 1px solid #d8e0e9;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf1fa;
+            color: #174b91;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .toc {
+            background: #f5f8fc;
+            border: 1px solid #dce5f0;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .toc a {
+            display: block;
+            color: #1761a8;
+            text-decoration: none;
+            padding: 3px 0;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .demo-box {
+            background: #f7f9fc;
+            border: 1px solid #dce5f0;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 15px;
+        }
+
+        button {
+            background: #1767b1;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #104c86;
+        }
+
+        input {
+            padding: 10px;
+            width: 100%;
+            max-width: 300px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #718096;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 8px;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================================
+         CHAPTER HEADER
+    ========================================== -->
+
+    <header>
+
+        <p class="chapter-label">
+            JAVASCRIPT MASTERY
+        </p>
+
+        <h1>Type Conversion & Type Coercion</h1>
+
+        <h3>Chapter 04 | Day 02</h3>
+
+        <p>
+            Complete Study Chart: Beginner to Advanced
+        </p>
+
+        <p>
+            Learn • Understand • Practice • Debug • Build
+        </p>
+
+    </header>
+
+
+    <!-- =========================================
+         INTRODUCTION
+    ========================================== -->
+
+    <section id="introduction">
+
+        <h2>01. Introduction to Data Types</h2>
+
+        <p class="intro">
+            JavaScript is a dynamically typed programming language.
+            A variable can hold values of different data types
+            during program execution.
+        </p>
+
+        <h3>JavaScript Primitive Data Types</h3>
+
+        <table>
+            <tr>
+                <th>Data Type</th>
+                <th>Example</th>
+                <th>Description</th>
+            </tr>
+
+            <tr>
+                <td>String</td>
+                <td>"Hello"</td>
+                <td>Textual data</td>
+            </tr>
+
+            <tr>
+                <td>Number</td>
+                <td>100, 25.5</td>
+                <td>Numeric values</td>
+            </tr>
+
+            <tr>
+                <td>BigInt</td>
+                <td>100n</td>
+                <td>Large integer values</td>
+            </tr>
+
+            <tr>
+                <td>Boolean</td>
+                <td>true / false</td>
+                <td>Logical values</td>
+            </tr>
+
+            <tr>
+                <td>Undefined</td>
+                <td>undefined</td>
+                <td>Value not assigned</td>
+            </tr>
+
+            <tr>
+                <td>Null</td>
+                <td>null</td>
+                <td>Intentional absence of value</td>
+            </tr>
+
+            <tr>
+                <td>Symbol</td>
+                <td>Symbol("id")</td>
+                <td>Unique identifiers</td>
+            </tr>
+        </table>
+
+        <h3>Non-Primitive Data Types</h3>
+
+        <p>
+            Objects, arrays and functions are objects in JavaScript.
+        </p>
+
+        <div class="code-example">
+<pre><code>let name = "JavaScript";
+let age = 25;
+let isLearning = true;
+
+console.log(typeof name);
+console.log(typeof age);
+console.log(typeof isLearning);</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Expected Output:</strong>
+            <pre>string
+number
+boolean</pre>
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         TABLE OF CONTENTS
+    ========================================== -->
+
+    <section id="contents">
+
+        <h2>02. Chapter Contents</h2>
+
+        <div class="toc">
+
+            <a href="#conversion">03. Type Conversion</a>
+            <a href="#string">04. String Conversion</a>
+            <a href="#number">05. Number Conversion</a>
+            <a href="#boolean">06. Boolean Conversion</a>
+            <a href="#parsing">07. parseInt() & parseFloat()</a>
+            <a href="#truthy">08. Truthy & Falsy Values</a>
+            <a href="#coercion">09. Type Coercion</a>
+            <a href="#arithmetic">10. Arithmetic Coercion</a>
+            <a href="#concatenation">11. String Concatenation</a>
+            <a href="#comparison">12. Comparison Coercion</a>
+            <a href="#equality">13. == vs ===</a>
+            <a href="#null">14. Null & Undefined</a>
+            <a href="#nan">15. NaN & Number Methods</a>
+            <a href="#array">16. Array Conversion</a>
+            <a href="#object">17. Object Conversion</a>
+            <a href="#advanced">18. Advanced Conversion Rules</a>
+            <a href="#mistakes">19. Common Mistakes</a>
+            <a href="#best">20. Best Practices</a>
+            <a href="#practical">21. Practical Examples</a>
+            <a href="#quiz">22. Knowledge Check</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         TYPE CONVERSION
+    ========================================== -->
+
+    <section id="conversion">
+
+        <h2>03. What is Type Conversion?</h2>
+
+        <p>
+            Type Conversion is the process of changing
+            a value from one data type to another.
+        </p>
+
+        <h3>Two Types of Conversion</h3>
+
+        <table>
+            <tr>
+                <th>Explicit Conversion</th>
+                <th>Implicit Conversion</th>
+            </tr>
+
+            <tr>
+                <td>Programmer manually converts a value.</td>
+                <td>JavaScript automatically converts a value.</td>
+            </tr>
+
+            <tr>
+                <td>Number("50")</td>
+                <td>"50" - 10</td>
+            </tr>
+        </table>
+
+        <div class="code-example">
+<pre><code>// Explicit Type Conversion
+
+let value = "100";
+
+let result = Number(value);
+
+console.log(result);
+console.log(typeof result);</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Expected Output:</strong>
+            <pre>100
+number</pre>
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         STRING
+    ========================================== -->
+
+    <section id="string">
+
+        <h2>04. String Conversion</h2>
+
+        <p>
+            String() converts a value into a string.
+            String conversion is an explicit conversion.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-example">
+<pre><code>String(value);</code></pre>
+        </div>
+
+        <h3>Examples</h3>
+
+        <div class="code-example">
+<pre><code>let a = 100;
+let b = true;
+let c = null;
+let d = undefined;
+
+console.log(String(a));
+console.log(String(b));
+console.log(String(c));
+console.log(String(d));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Expected Output:</strong>
+            <pre>"100"
+"true"
+"null"
+"undefined"</pre>
+        </div>
+
+        <div class="note">
+            <strong>Important:</strong>
+            String(null) returns "null", not an empty string.
+            String(undefined) returns "undefined".
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         NUMBER
+    ========================================== -->
+
+    <section id="number">
+
+        <h2>05. Number Conversion</h2>
+
+        <p>
+            Number() converts a value into a number
+            when a valid numeric conversion is possible.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-example">
+<pre><code>Number(value);</code></pre>
+        </div>
+
+        <h3>Examples</h3>
+
+        <div class="code-example">
+<pre><code>console.log(Number("100"));
+console.log(Number("25.50"));
+console.log(Number(""));
+console.log(Number("Hello"));
+console.log(Number(true));
+console.log(Number(false));
+console.log(Number(null));
+console.log(Number(undefined));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Expected Output:</strong>
+            <pre>100
+25.5
+0
+NaN
+1
+0
+0
+NaN</pre>
+        </div>
+
+        <div class="info">
+            <strong>Remember:</strong>
+            Number("") is 0, but Number("Hello") is NaN.
+            Empty or whitespace-only strings convert to zero.
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         BOOLEAN
+    ========================================== -->
+
+    <section id="boolean">
+
+        <h2>06. Boolean Conversion</h2>
+
+        <p>
+            Boolean() converts any value into true or false.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-example">
+<pre><code>Boolean(value);</code></pre>
+        </div>
+
+        <h3>Examples</h3>
+
+        <div class="code-example">
+<pre><code>console.log(Boolean(1));
+console.log(Boolean(0));
+console.log(Boolean("Hello"));
+console.log(Boolean(""));
+console.log(Boolean(null));
+console.log(Boolean(undefined));
+console.log(Boolean([]));
+console.log(Boolean({}));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Expected Output:</strong>
+            <pre>true
+false
+true
+false
+false
+false
+true
+true</pre>
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         PARSING
+    ========================================== -->
+
+    <section id="parsing">
+
+        <h2>07. parseInt() & parseFloat()</h2>
+
+        <h3>parseInt()</h3>
+
+        <p>
+            parseInt() parses a string and returns an integer.
+        </p>
+
+        <div class="code-example">
+<pre><code>let value = "150.75";
+
+console.log(parseInt(value));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>150</pre>
+        </div>
+
+        <h3>parseFloat()</h3>
+
+        <p>
+            parseFloat() parses a string and returns a
+            floating-point number.
+        </p>
+
+        <div class="code-example">
+<pre><code>let value = "150.75";
+
+console.log(parseFloat(value));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>150.75</pre>
+        </div>
+
+        <h3>More Examples</h3>
+
+        <div class="code-example">
+<pre><code>console.log(parseInt("250px"));
+console.log(parseFloat("45.90kg"));
+console.log(parseInt("Hello250"));
+console.log(parseInt("101", 2));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>250
+45.9
+NaN
+5</pre>
+        </div>
+
+        <div class="note">
+            parseInt() and parseFloat() parse from the beginning
+            of a string. They do not validate the entire string.
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         TRUTHY AND FALSY
+    ========================================== -->
+
+    <section id="truthy">
+
+        <h2>08. Truthy & Falsy Values</h2>
+
+        <p>
+            A truthy value behaves like true in a Boolean context.
+            A falsy value behaves like false.
+        </p>
+
+        <h3>Falsy Values</h3>
+
+        <table>
+            <tr>
+                <th>Value</th>
+                <th>Boolean Result</th>
+            </tr>
+
+            <tr><td>false</td><td>false</td></tr>
+            <tr><td>0</td><td>false</td></tr>
+            <tr><td>-0</td><td>false</td></tr>
+            <tr><td>0n</td><td>false</td></tr>
+            <tr><td>""</td><td>false</td></tr>
+            <tr><td>null</td><td>false</td></tr>
+            <tr><td>undefined</td><td>false</td></tr>
+            <tr><td>NaN</td><td>false</td></tr>
+        </table>
+
+        <h3>Truthy Examples</h3>
+
+        <table>
+            <tr>
+                <th>Value</th>
+                <th>Boolean Result</th>
+            </tr>
+
+            <tr><td>"Hello"</td><td>true</td></tr>
+            <tr><td>"0"</td><td>true</td></tr>
+            <tr><td>"false"</td><td>true</td></tr>
+            <tr><td>1</td><td>true</td></tr>
+            <tr><td>-1</td><td>true</td></tr>
+            <tr><td>[]</td><td>true</td></tr>
+            <tr><td>{}</td><td>true</td></tr>
+            <tr><td>function() {}</td><td>true</td></tr>
+        </table>
+
+        <div class="code-example">
+<pre><code>let username = "";
+
+if (username) {
+    console.log("Welcome");
+} else {
+    console.log("Username is empty");
+}</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>Username is empty</pre>
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         COERCION
+    ========================================== -->
+
+    <section id="coercion">
+
+        <h2>09. Type Coercion</h2>
+
+        <p>
+            Type Coercion is the automatic conversion of
+            one data type into another by JavaScript.
+        </p>
+
+        <h3>Example 01: Addition</h3>
+
+        <div class="code-example">
+<pre><code>let a = "10";
+let b = 20;
+
+console.log(a + b);</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>"1020"</pre>
+        </div>
+
+        <h3>Example 02: Subtraction</h3>
+
+        <div class="code-example">
+<pre><code>let a = "10";
+let b = 20;
+
+console.log(a - b);</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>-10</pre>
+        </div>
+
+        <p>
+            The + operator can perform addition or string
+            concatenation. Other arithmetic operators generally
+            convert operands to numbers.
+        </p>
+
+    </section>
+
+
+    <!-- =========================================
+         ARITHMETIC
+    ========================================== -->
+
+    <section id="arithmetic">
+
+        <h2>10. Arithmetic Coercion</h2>
+
+        <p>
+            Arithmetic operators often convert numeric strings
+            into numbers automatically.
+        </p>
+
+        <div class="code-example">
+<pre><code>let a = "15";
+let b = 5;
+
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);
+console.log(a % b);
+console.log(a ** b);</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>10
+75
+3
+0
+759375</pre>
+        </div>
+
+        <div class="note">
+            Addition is different: "15" + 5 produces "155".
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         CONCATENATION
+    ========================================== -->
+
+    <section id="concatenation">
+
+        <h2>11. String Concatenation</h2>
+
+        <p>
+            When + is used with a string, JavaScript can join
+            values as strings.
+        </p>
+
+        <div class="code-example">
+<pre><code>let firstName = "Java";
+let secondName = "Script";
+
+let fullName = firstName + secondName;
+
+console.log(fullName);</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>JavaScript</pre>
+        </div>
+
+        <h3>Mixed Values</h3>
+
+        <div class="code-example">
+<pre><code>console.log("Age: " + 25);
+console.log("Total: " + 100 + 50);
+console.log("Total: " + (100 + 50));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>Age: 25
+Total: 10050
+Total: 150</pre>
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         COMPARISON
+    ========================================== -->
+
+    <section id="comparison">
+
+        <h2>12. Comparison Coercion</h2>
+
+        <p>
+            Relational comparison operators may convert
+            values before comparing them.
+        </p>
+
+        <div class="code-example">
+<pre><code>console.log("10" > 5);
+console.log("10" < 20);
+console.log("10" > "2");</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>true
+true
+false</pre>
+        </div>
+
+        <div class="info">
+            When both operands are strings, relational comparison
+            uses lexicographical (string) order.
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         EQUALITY
+    ========================================== -->
+
+    <section id="equality">
+
+        <h2>13. Loose Equality vs Strict Equality</h2>
+
+        <table>
+            <tr>
+                <th>Operator</th>
+                <th>Meaning</th>
+            </tr>
+
+            <tr>
+                <td>==</td>
+                <td>Loose equality; may perform type coercion.</td>
+            </tr>
+
+            <tr>
+                <td>===</td>
+                <td>Strict equality; no type conversion.</td>
+            </tr>
+
+            <tr>
+                <td>!=</td>
+                <td>Loose inequality.</td>
+            </tr>
+
+            <tr>
+                <td>!==</td>
+                <td>Strict inequality.</td>
+            </tr>
+        </table>
+
+        <div class="code-example">
+<pre><code>console.log(10 == "10");
+console.log(10 === "10");
+
+console.log(10 != "10");
+console.log(10 !== "10");</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>true
+false
+false
+true</pre>
+        </div>
+
+        <div class="success">
+            <strong>Best Practice:</strong>
+            Prefer === and !== in most application code.
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         NULL AND UNDEFINED
+    ========================================== -->
+
+    <section id="null">
+
+        <h2>14. Null & Undefined</h2>
+
+        <h3>Undefined</h3>
+
+        <p>
+            A variable that has been declared but has not
+            been assigned a value is undefined.
+        </p>
+
+        <h3>Null</h3>
+
+        <p>
+            Null represents an intentional absence of a value.
+        </p>
+
+        <div class="code-example">
+<pre><code>let firstValue;
+let secondValue = null;
+
+console.log(firstValue);
+console.log(secondValue);
+
+console.log(Number(firstValue));
+console.log(Number(secondValue));
+
+console.log(typeof firstValue);
+console.log(typeof secondValue);</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>undefined
+null
+NaN
+0
+undefined
+object</pre>
+        </div>
+
+        <div class="note">
+            typeof null returns "object". This is a historical
+            JavaScript behavior, not proof that null is an object.
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         NAN
+    ========================================== -->
+
+    <section id="nan">
+
+        <h2>15. NaN & Number Methods</h2>
+
+        <p>
+            NaN stands for Not-a-Number. It represents an
+            invalid numeric result.
+        </p>
+
+        <h3>Examples</h3>
+
+        <div class="code-example">
+<pre><code>let result = Number("Hello");
+
+console.log(result);
+console.log(typeof result);
+console.log(Number.isNaN(result));
+
+console.log(Number.isFinite(100));
+console.log(Number.isInteger(25));
+console.log(Number.isInteger(25.5));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>NaN
+number
+true
+true
+true
+false</pre>
+        </div>
+
+        <h3>Important Number Methods</h3>
+
+        <table>
+            <tr>
+                <th>Method</th>
+                <th>Purpose</th>
+            </tr>
+
+            <tr>
+                <td>Number.isNaN()</td>
+                <td>Checks whether a value is NaN.</td>
+            </tr>
+
+            <tr>
+                <td>Number.isFinite()</td>
+                <td>Checks whether a value is finite.</td>
+            </tr>
+
+            <tr>
+                <td>Number.isInteger()</td>
+                <td>Checks whether a value is an integer.</td>
+            </tr>
+
+            <tr>
+                <td>Number.isSafeInteger()</td>
+                <td>Checks whether an integer is within the safe range.</td>
+            </tr>
+
+            <tr>
+                <td>Number.isNaN("Hello")</td>
+                <td>false because the argument is not the number NaN.</td>
+            </tr>
+        </table>
+
+    </section>
+
+
+    <!-- =========================================
+         ARRAY
+    ========================================== -->
+
+    <section id="array">
+
+        <h2>16. Array Conversion</h2>
+
+        <p>
+            Arrays are objects, but they can be converted
+            into primitive values in certain operations.
+        </p>
+
+        <div class="code-example">
+<pre><code>console.log(String([]));
+console.log(Number([]));
+
+console.log(String([10, 20, 30]));
+console.log(Number([10]));
+
+console.log(Number([10, 20]));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>""
+0
+"10,20,30"
+10
+NaN</pre>
+        </div>
+
+        <div class="info">
+            An array is converted to a primitive string representation
+            in these examples. An empty array becomes an empty string,
+            which Number() converts to zero.
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         OBJECT
+    ========================================== -->
+
+    <section id="object">
+
+        <h2>17. Object Conversion</h2>
+
+        <p>
+            Objects can convert to primitive values through
+            JavaScript's primitive-conversion rules.
+        </p>
+
+        <div class="code-example">
+<pre><code>let user = {};
+
+console.log(String(user));
+console.log(Number(user));
+console.log(Boolean(user));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>"[object Object]"
+NaN
+true</pre>
+        </div>
+
+        <div class="note">
+            Objects are truthy, even when they are empty.
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         ADVANCED
+    ========================================== -->
+
+    <section id="advanced">
+
+        <h2>18. Advanced Conversion Rules</h2>
+
+        <h3>Unary Plus (+)</h3>
+
+        <p>
+            Unary plus converts a value into a number.
+        </p>
+
+        <div class="code-example">
+<pre><code>console.log(+"50");
+console.log(+"Hello");
+console.log(+"");</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>50
+NaN
+0</pre>
+        </div>
+
+        <h3>Double NOT (!!)</h3>
+
+        <p>
+            Double NOT converts a value into its Boolean equivalent.
+        </p>
+
+        <div class="code-example">
+<pre><code>console.log(!!"Hello");
+console.log(!!0);
+console.log(!![]);</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>true
+false
+true</pre>
+        </div>
+
+        <h3>Logical OR (||) and Nullish Coalescing (??)</h3>
+
+        <div class="code-example">
+<pre><code>let username = "";
+
+console.log(username || "Guest");
+console.log(username ?? "Guest");</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>Guest
+</pre>
+            The second output is an empty string.
+        </div>
+
+        <p>
+            || uses a fallback for any falsy value.
+            ?? uses a fallback only for null or undefined.
+        </p>
+
+        <h3>BigInt Conversion</h3>
+
+        <div class="code-example">
+<pre><code>let bigValue = 100n;
+
+console.log(String(bigValue));
+console.log(Number(bigValue));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>100
+100</pre>
+        </div>
+
+        <div class="note">
+            Converting BigInt to Number may lose precision
+            for very large values. Avoid mixing BigInt and Number
+            in arithmetic without deliberate conversion.
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         COMMON MISTAKES
+    ========================================== -->
+
+    <section id="mistakes">
+
+        <h2>19. Common Mistakes</h2>
+
+        <table>
+            <tr>
+                <th>Incorrect Assumption</th>
+                <th>Actual Behavior</th>
+            </tr>
+
+            <tr>
+                <td>Boolean("false") is false</td>
+                <td>true</td>
+            </tr>
+
+            <tr>
+                <td>Boolean([]) is false</td>
+                <td>true</td>
+            </tr>
+
+            <tr>
+                <td>Number("") is NaN</td>
+                <td>0</td>
+            </tr>
+
+            <tr>
+                <td>typeof null is null</td>
+                <td>"object"</td>
+            </tr>
+
+            <tr>
+                <td>"10" + 5 is 15</td>
+                <td>"105"</td>
+            </tr>
+
+            <tr>
+                <td>"10" - 5 is "105"</td>
+                <td>5</td>
+            </tr>
+
+            <tr>
+                <td>NaN === NaN</td>
+                <td>false</td>
+            </tr>
+        </table>
+
+    </section>
+
+
+    <!-- =========================================
+         BEST PRACTICES
+    ========================================== -->
+
+    <section id="best">
+
+        <h2>20. Best Practices</h2>
+
+        <ul>
+            <li>Use explicit conversion when the expected type matters.</li>
+            <li>Prefer strict equality (===).</li>
+            <li>Validate user input before calculations.</li>
+            <li>Use Number.isNaN() to check numeric conversion failures.</li>
+            <li>Understand truthy and falsy values.</li>
+            <li>Avoid relying on confusing implicit coercion.</li>
+            <li>Use Number() when the whole input must be numeric.</li>
+            <li>Use parseInt() or parseFloat() when parsing a numeric prefix.</li>
+            <li>Handle null and undefined deliberately.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- =========================================
+         PRACTICAL EXAMPLES
+    ========================================== -->
+
+    <section id="practical">
+
+        <h2>21. Practical Programming Examples</h2>
+
+        <h3>Example 01: Product Price Calculation</h3>
+
+        <div class="code-example">
+<pre><code>let price = "450";
+let quantity = "3";
+
+let total = Number(price) * Number(quantity);
+
+console.log(total);</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>1350</pre>
+        </div>
+
+        <h3>Example 02: Age Validation</h3>
+
+        <div class="code-example">
+<pre><code>let ageInput = "25";
+
+let age = Number(ageInput);
+
+if (Number.isFinite(age) && age >= 18) {
+    console.log("Eligible");
+} else {
+    console.log("Not eligible");
+}</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>Eligible</pre>
+        </div>
+
+        <h3>Example 03: Safe Numeric Input</h3>
+
+        <div class="code-example">
+<pre><code>function calculateTotal(price, quantity) {
+
+    let numericPrice = Number(price);
+    let numericQuantity = Number(quantity);
+
+    if (
+        !Number.isFinite(numericPrice) ||
+        !Number.isFinite(numericQuantity)
+    ) {
+        return "Invalid input";
+    }
+
+    return numericPrice * numericQuantity;
+}
+
+console.log(calculateTotal("200", "4"));
+console.log(calculateTotal("Hello", "4"));</code></pre>
+        </div>
+
+        <div class="output">
+            <strong>Output:</strong>
+            <pre>800
+Invalid input</pre>
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         KNOWLEDGE CHECK
+    ========================================== -->
+
+    <section id="quiz">
+
+        <h2>22. Knowledge Check</h2>
+
+        <p>
+            Try answering these questions before checking
+            the JavaScript output.
+        </p>
+
+        <div class="demo-box">
+
+            <h3>Question 01</h3>
+
+            <p>What is the result of "5" + 5?</p>
+
+            <p>A. 10</p>
+            <p>B. 55</p>
+            <p>C. NaN</p>
+
+            <h3>Question 02</h3>
+
+            <p>What is Boolean([])?</p>
+
+            <p>A. true</p>
+            <p>B. false</p>
+
+            <h3>Question 03</h3>
+
+            <p>What is Number(null)?</p>
+
+            <p>A. NaN</p>
+            <p>B. null</p>
+            <p>C. 0</p>
+
+            <h3>Question 04</h3>
+
+            <p>What is the difference between == and ===?</p>
+
+            <h3>Question 05</h3>
+
+            <p>Why is NaN === NaN false?</p>
+
+        </div>
+
+        <div class="success">
+            <strong>Learning Goal:</strong>
+            You should be able to explain each conversion,
+            predict the output, and use the concepts in your
+            own JavaScript programs.
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         LIVE DEMO
+    ========================================== -->
+
+    <section id="live-demo">
+
+        <h2>23. Live Type Conversion Demo</h2>
+
+        <p>
+            Enter any value and test how JavaScript converts it.
+            This demonstration treats the input as a string.
+        </p>
+
+        <div class="demo-box">
+
+            <label for="demoInput">Enter a value:</label>
+
+            <br>
+
+            <input
+                type="text"
+                id="demoInput"
+                placeholder="Example: 100"
+            >
+
+            <br>
+
+            <button id="convertButton">
+                Convert Value
+            </button>
+
+            <div class="output" id="demoOutput">
+                Conversion results will appear here.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FINAL SUMMARY
+    ========================================== -->
+
+    <section id="summary">
+
+        <h2>24. Chapter Summary</h2>
+
+        <table>
+            <tr>
+                <th>Method / Concept</th>
+                <th>Purpose</th>
+            </tr>
+
+            <tr><td>String()</td><td>Convert to String</td></tr>
+            <tr><td>Number()</td><td>Convert to Number</td></tr>
+            <tr><td>Boolean()</td><td>Convert to Boolean</td></tr>
+            <tr><td>parseInt()</td><td>Parse an integer</td></tr>
+            <tr><td>parseFloat()</td><td>Parse a decimal number</td></tr>
+            <tr><td>typeof</td><td>Check a value's type</td></tr>
+            <tr><td>Number.isNaN()</td><td>Check for NaN</td></tr>
+            <tr><td>Number.isFinite()</td><td>Check finite numbers</td></tr>
+            <tr><td>===</td><td>Strict equality</td></tr>
+            <tr><td>!!value</td><td>Convert to Boolean</td></tr>
+        </table>
+
+        <div class="result success">
+
+            <h3>Chapter 04 Study Chart</h3>
+
+            <p>
+                Type Conversion & Type Coercion
+            </p>
+
+            <p>
+                From Beginner to Advanced
+            </p>
+
+            <p>
+                Learn → Understand → Practice → Debug → Build
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <p>JavaScript Mastery | Day 02 | Chapter 04</p>
+
+        <p>
+            Personal Learning & Programming Reference
+        </p>
+
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
