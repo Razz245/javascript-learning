@@ -1,0 +1,626 @@
+
+/* =====================================================
+   JAVASCRIPT CHAPTER 05
+   CONDITIONAL STATEMENTS
+   COMPLETE CSS STYLESHEET
+===================================================== */
+
+
+/* =====================================================
+   01. ROOT VARIABLES
+===================================================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --primary-light: #dbeafe;
+
+    --background: #f1f5f9;
+    --card-background: #ffffff;
+
+    --text-color: #1e293b;
+    --muted-color: #64748b;
+
+    --border-color: #e2e8f0;
+
+    --code-background: #0f172a;
+    --code-color: #e2e8f0;
+
+    --success-background: #ecfdf5;
+    --success-color: #065f46;
+
+    --warning-background: #fff7ed;
+    --warning-color: #9a3412;
+
+    --danger-background: #fef2f2;
+    --danger-color: #991b1b;
+
+    --radius: 12px;
+    --small-radius: 7px;
+
+    --shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+
+/* =====================================================
+   02. GLOBAL RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text-color);
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+
+/* =====================================================
+   03. MAIN CONTAINER
+===================================================== */
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+
+/* =====================================================
+   04. HEADER
+===================================================== */
+
+.header {
+    background: linear-gradient(
+        135deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+
+    color: #ffffff;
+    text-align: center;
+
+    padding: 45px 25px;
+    border-radius: var(--radius);
+
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.chapter-label {
+    display: inline-block;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    color: #dbeafe;
+    margin-bottom: 12px;
+}
+
+.header h1 {
+    font-size: 38px;
+    margin-bottom: 5px;
+}
+
+.header h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #e0e7ff;
+    margin-bottom: 5px;
+}
+
+.header-description {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   05. CARD DESIGN
+===================================================== */
+
+.card {
+    background-color: var(--card-background);
+
+    padding: 28px;
+    margin-bottom: 24px;
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.lesson {
+    scroll-margin-top: 20px;
+}
+
+.card h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+}
+
+.card p {
+    margin-bottom: 14px;
+    color: var(--text-color);
+}
+
+.card ul,
+.card ol {
+    margin: 12px 0 18px 25px;
+}
+
+.card li {
+    margin-bottom: 7px;
+}
+
+
+/* =====================================================
+   06. PART LABEL
+===================================================== */
+
+.part-label {
+    display: inline-block;
+
+    color: var(--primary-dark);
+    background-color: var(--primary-light);
+
+    padding: 5px 12px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    margin-bottom: 13px;
+}
+
+
+/* =====================================================
+   07. CHAPTER CONTENTS
+===================================================== */
+
+.chapter-index {
+    border-left: 5px solid var(--primary);
+}
+
+.chapter-index h2 {
+    margin-bottom: 5px;
+}
+
+.chapter-index ol {
+    columns: 2;
+    column-gap: 35px;
+    margin-top: 15px;
+}
+
+.chapter-index li {
+    break-inside: avoid;
+    margin-bottom: 8px;
+}
+
+.chapter-index a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.chapter-index a:hover {
+    text-decoration: underline;
+    color: var(--primary);
+}
+
+
+/* =====================================================
+   08. CODE BLOCKS
+===================================================== */
+
+pre {
+    background-color: var(--code-background);
+    color: var(--code-color);
+
+    padding: 20px;
+    margin: 15px 0 20px;
+
+    border-radius: var(--small-radius);
+
+    overflow-x: auto;
+    white-space: pre;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    border: 1px solid #334155;
+}
+
+pre code {
+    font-family: "Fira Code", "Courier New", monospace;
+    color: inherit;
+}
+
+code {
+    font-family: "Courier New", monospace;
+
+    background-color: #eff6ff;
+    color: #1d4ed8;
+
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+
+/* =====================================================
+   09. OUTPUT BOX
+===================================================== */
+
+.output {
+    background-color: #f8fafc;
+
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary);
+
+    border-radius: var(--small-radius);
+
+    padding: 15px;
+    margin-top: 18px;
+
+    min-height: 45px;
+
+    color: var(--text-color);
+    font-family: "Courier New", monospace;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   10. NOTE BOX
+===================================================== */
+
+.note {
+    background-color: var(--primary-light);
+
+    color: #1e40af;
+
+    border-left: 4px solid var(--primary);
+    border-radius: var(--small-radius);
+
+    padding: 15px;
+    margin: 20px 0;
+}
+
+
+/* =====================================================
+   11. WARNING BOX
+===================================================== */
+
+.warning {
+    background-color: var(--warning-background);
+
+    color: var(--warning-color);
+
+    border-left: 4px solid #f97316;
+    border-radius: var(--small-radius);
+
+    padding: 15px;
+    margin: 20px 0;
+}
+
+
+/* =====================================================
+   12. SUCCESS BOX
+===================================================== */
+
+.success {
+    background-color: var(--success-background);
+
+    color: var(--success-color);
+
+    border-left: 4px solid #059669;
+    border-radius: var(--small-radius);
+
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.success p {
+    color: var(--success-color);
+    margin: 5px 0 0;
+}
+
+
+/* =====================================================
+   13. TABLE DESIGN
+===================================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    margin: 20px 0;
+
+    background-color: #ffffff;
+}
+
+th,
+td {
+    border: 1px solid var(--border-color);
+
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #eff6ff;
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+
+/* =====================================================
+   14. CHECK LIST
+===================================================== */
+
+.check-list {
+    list-style-type: none;
+    margin-left: 0 !important;
+}
+
+.check-list li {
+    padding-left: 28px;
+    position: relative;
+}
+
+.check-list li::before {
+    content: "✓";
+
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    color: #059669;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   15. CHALLENGE LIST
+===================================================== */
+
+.challenge-list li {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+
+/* =====================================================
+   16. FORM ELEMENTS
+===================================================== */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: var(--small-radius);
+
+    font-size: 16px;
+    color: var(--text-color);
+
+    outline: none;
+    margin-bottom: 15px;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* =====================================================
+   17. BUTTONS
+===================================================== */
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button {
+    background-color: var(--primary);
+    color: #ffffff;
+
+    border: none;
+    border-radius: var(--small-radius);
+
+    padding: 12px 22px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.secondary-button {
+    background-color: #64748b;
+}
+
+.secondary-button:hover {
+    background-color: #475569;
+}
+
+
+/* =====================================================
+   18. FOOTER
+===================================================== */
+
+.footer {
+    text-align: center;
+
+    padding: 30px 20px;
+
+    background-color: #0f172a;
+    color: #cbd5e1;
+
+    border-radius: var(--radius);
+    margin-top: 25px;
+}
+
+.footer h3 {
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.footer p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+
+/* =====================================================
+   19. RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .header {
+        padding: 32px 18px;
+    }
+
+    .header h1 {
+        font-size: 30px;
+    }
+
+    .header h2 {
+        font-size: 21px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 22px;
+    }
+
+    .chapter-index ol {
+        columns: 1;
+    }
+
+    pre {
+        font-size: 13px;
+        padding: 15px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
+
+
+/* =====================================================
+   20. SMALL MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+
+    .header h2 {
+        font-size: 19px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+    }
+
+    .card h3 {
+        font-size: 17px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    pre {
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,918 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="JavaScript Chapter 05 Complete Guide - Conditional Statements from Basic to Advanced">
+
+    <title>JavaScript Chapter 05 | Conditional Statements</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+        <span class="chapter-label">JAVASCRIPT LEARNING · DAY 03</span>
+        <h1>Chapter 05</h1>
+        <h2>Conditional Statements</h2>
+        <p>if · else · else if · switch · Ternary Operator</p>
+        <p class="header-description">
+            Complete Study Guide: Beginner to Advanced
+        </p>
+    </header>
+
+    <!-- ================= CONTENTS ================= -->
+    <nav class="card chapter-index">
+        <h2>Chapter Contents</h2>
+        <p>Navigate through all lessons.</p>
+
+        <ol>
+            <li><a href="#introduction">Introduction to Conditions</a></li>
+            <li><a href="#if-statement">if Statement</a></li>
+            <li><a href="#if-else">if...else Statement</a></li>
+            <li><a href="#else-if">if...else if...else</a></li>
+            <li><a href="#comparison">Comparison Operators</a></li>
+            <li><a href="#logical">Logical Operators</a></li>
+            <li><a href="#nested">Nested if</a></li>
+            <li><a href="#switch">switch Statement</a></li>
+            <li><a href="#ternary">Ternary Operator</a></li>
+            <li><a href="#truthy">Truthy and Falsy</a></li>
+            <li><a href="#short-circuit">Short-Circuit Evaluation</a></li>
+            <li><a href="#operator-precedence">Operator Precedence</a></li>
+            <li><a href="#practical">Real-World Examples</a></li>
+            <li><a href="#common-mistakes">Common Mistakes</a></li>
+            <li><a href="#best-practices">Best Practices</a></li>
+            <li><a href="#playground">Interactive Practice</a></li>
+            <li><a href="#challenges">Coding Challenges</a></li>
+            <li><a href="#summary">Chapter Summary</a></li>
+        </ol>
+    </nav>
+
+    <!-- ================= PART 01 ================= -->
+    <section class="card lesson" id="introduction">
+        <span class="part-label">PART 01 · BEGINNER</span>
+        <h2>Introduction to Conditional Statements</h2>
+
+        <p>
+            Conditional Statements allow JavaScript to make decisions.
+            A condition is an expression that evaluates to true or false.
+        </p>
+
+        <h3>What is a Condition?</h3>
+
+        <pre><code>let age = 20;
+
+console.log(age >= 18);
+
+// Output: true</code></pre>
+
+        <p>Here:</p>
+        <ul>
+            <li><code>age</code> is a variable.</li>
+            <li><code>&gt;=</code> is a comparison operator.</li>
+            <li><code>18</code> is the comparison value.</li>
+            <li>The expression produces <code>true</code>.</li>
+        </ul>
+
+        <div class="note">
+            <strong>Remember:</strong>
+            JavaScript uses Boolean values (true and false) to evaluate
+            conditions.
+        </div>
+
+        <div class="output" id="introOutput"></div>
+    </section>
+
+    <!-- ================= PART 02 ================= -->
+    <section class="card lesson" id="if-statement">
+        <span class="part-label">PART 02 · BEGINNER</span>
+        <h2>if Statement</h2>
+
+        <p>
+            The if statement executes a block of code only when its
+            condition is true.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <pre><code>if (condition) {
+    // Code executes if condition is true
+}</code></pre>
+
+        <h3>Example 01</h3>
+
+        <pre><code>let age = 20;
+
+if (age >= 18) {
+    console.log("You are an adult.");
+}</code></pre>
+
+        <h3>Example 02: Temperature</h3>
+
+        <pre><code>let temperature = 35;
+
+if (temperature > 30) {
+    console.log("It is hot outside.");
+}</code></pre>
+
+        <h3>Example 03: No Output When False</h3>
+
+        <pre><code>let age = 15;
+
+if (age >= 18) {
+    console.log("Adult");
+}
+
+// Condition is false.
+// Nothing will be printed.</code></pre>
+
+        <div class="output" id="ifOutput"></div>
+    </section>
+
+    <!-- ================= PART 03 ================= -->
+    <section class="card lesson" id="if-else">
+        <span class="part-label">PART 03 · BEGINNER</span>
+        <h2>if...else Statement</h2>
+
+        <p>
+            The else statement provides an alternative block of code
+            when the if condition is false.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <pre><code>if (condition) {
+    // If true
+} else {
+    // If false
+}</code></pre>
+
+        <h3>Example 01: Age Checking</h3>
+
+        <pre><code>let age = 16;
+
+if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Minor");
+}</code></pre>
+
+        <h3>Example 02: Even or Odd</h3>
+
+        <pre><code>let number = 10;
+
+if (number % 2 === 0) {
+    console.log("Even Number");
+} else {
+    console.log("Odd Number");
+}</code></pre>
+
+        <div class="note">
+            <strong>Concept:</strong>
+            if...else provides two possible paths. Only one path executes.
+        </div>
+
+        <div class="output" id="ifElseOutput"></div>
+    </section>
+
+    <!-- ================= PART 04 ================= -->
+    <section class="card lesson" id="else-if">
+        <span class="part-label">PART 04 · BEGINNER TO INTERMEDIATE</span>
+        <h2>if...else if...else Statement</h2>
+
+        <p>
+            Use else if to check multiple conditions in sequence.
+            JavaScript evaluates conditions from top to bottom.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <pre><code>if (condition1) {
+    // First condition
+} else if (condition2) {
+    // Second condition
+} else if (condition3) {
+    // Third condition
+} else {
+    // No condition matched
+}</code></pre>
+
+        <h3>Example: Student Grading System</h3>
+
+        <pre><code>let marks = 78;
+
+if (marks >= 80) {
+    console.log("Grade A+");
+} else if (marks >= 70) {
+    console.log("Grade A");
+} else if (marks >= 60) {
+    console.log("Grade A-");
+} else if (marks >= 50) {
+    console.log("Grade B");
+} else if (marks >= 40) {
+    console.log("Grade C");
+} else if (marks >= 33) {
+    console.log("Grade D");
+} else {
+    console.log("Grade F");
+}</code></pre>
+
+        <h3>How JavaScript Checks Conditions</h3>
+
+        <ol>
+            <li>First checks marks >= 80.</li>
+            <li>If false, checks marks >= 70.</li>
+            <li>If true, executes Grade A.</li>
+            <li>Skips the remaining conditions.</li>
+        </ol>
+
+        <div class="warning">
+            <strong>Important:</strong>
+            Condition order matters. Always place higher thresholds
+            before lower thresholds in a grading system.
+        </div>
+
+        <div class="output" id="elseIfOutput"></div>
+    </section>
+
+    <!-- ================= PART 05 ================= -->
+    <section class="card lesson" id="comparison">
+        <span class="part-label">PART 05 · INTERMEDIATE</span>
+        <h2>Comparison Operators in Conditions</h2>
+
+        <p>
+            Comparison operators compare two values and return
+            a Boolean result.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Operator</th>
+                    <th>Meaning</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>&gt;</td><td>Greater than</td><td>10 &gt; 5</td></tr>
+                <tr><td>&lt;</td><td>Less than</td><td>5 &lt; 10</td></tr>
+                <tr><td>&gt;=</td><td>Greater or equal</td><td>10 &gt;= 10</td></tr>
+                <tr><td>&lt;=</td><td>Less or equal</td><td>5 &lt;= 10</td></tr>
+                <tr><td>===</td><td>Strict equal</td><td>10 === 10</td></tr>
+                <tr><td>!==</td><td>Strict not equal</td><td>10 !== "10"</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Example</h3>
+
+        <pre><code>let a = 10;
+let b = 20;
+
+if (a < b) {
+    console.log("A is smaller than B.");
+}
+
+if (a !== b) {
+    console.log("A and B are different.");
+}</code></pre>
+
+        <div class="note">
+            Prefer === and !== because they compare both value and data type.
+        </div>
+
+        <div class="output" id="comparisonOutput"></div>
+    </section>
+
+    <!-- ================= PART 06 ================= -->
+    <section class="card lesson" id="logical">
+        <span class="part-label">PART 06 · INTERMEDIATE</span>
+        <h2>Logical Operators</h2>
+
+        <p>
+            Logical operators combine multiple conditions or reverse
+            a Boolean result.
+        </p>
+
+        <h3>AND (&&)</h3>
+
+        <p>All conditions must be true.</p>
+
+        <pre><code>let age = 25;
+let hasLicense = true;
+
+if (age >= 18 && hasLicense) {
+    console.log("You can drive.");
+}</code></pre>
+
+        <h3>OR (||)</h3>
+
+        <p>At least one condition must be true.</p>
+
+        <pre><code>let isWeekend = false;
+let isHoliday = true;
+
+if (isWeekend || isHoliday) {
+    console.log("Today is a day off.");
+}</code></pre>
+
+        <h3>NOT (!)</h3>
+
+        <p>Reverses the Boolean result.</p>
+
+        <pre><code>let isLoggedIn = false;
+
+if (!isLoggedIn) {
+    console.log("Please login first.");
+}</code></pre>
+
+        <h3>Truth Table</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>A</th>
+                    <th>B</th>
+                    <th>A && B</th>
+                    <th>A || B</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>true</td><td>true</td><td>true</td><td>true</td></tr>
+                <tr><td>true</td><td>false</td><td>false</td><td>true</td></tr>
+                <tr><td>false</td><td>true</td><td>false</td><td>true</td></tr>
+                <tr><td>false</td><td>false</td><td>false</td><td>false</td></tr>
+            </tbody>
+        </table>
+
+        <div class="output" id="logicalOutput"></div>
+    </section>
+
+    <!-- ================= PART 07 ================= -->
+    <section class="card lesson" id="nested">
+        <span class="part-label">PART 07 · INTERMEDIATE</span>
+        <h2>Nested if Statement</h2>
+
+        <p>
+            A nested if is an if statement placed inside another
+            if statement.
+        </p>
+
+        <h3>Example: Entry Verification</h3>
+
+        <pre><code>let age = 22;
+let hasID = true;
+
+if (age >= 18) {
+
+    if (hasID === true) {
+        console.log("Entry allowed.");
+    } else {
+        console.log("ID required.");
+    }
+
+} else {
+    console.log("You are underage.");
+}</code></pre>
+
+        <h3>Execution Flow</h3>
+
+        <ol>
+            <li>Check whether age is at least 18.</li>
+            <li>If true, check the ID.</li>
+            <li>If ID exists, allow entry.</li>
+            <li>Otherwise, deny entry.</li>
+        </ol>
+
+        <div class="warning">
+            Too many nested conditions can make code difficult to read.
+            Use them only when they improve the logic.
+        </div>
+
+        <div class="output" id="nestedOutput"></div>
+    </section>
+
+    <!-- ================= PART 08 ================= -->
+    <section class="card lesson" id="switch">
+        <span class="part-label">PART 08 · INTERMEDIATE</span>
+        <h2>switch Statement</h2>
+
+        <p>
+            switch compares one expression against multiple case values.
+            It is useful when checking a single value against fixed options.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <pre><code>switch (expression) {
+    case value1:
+        // Code
+        break;
+
+    case value2:
+        // Code
+        break;
+
+    default:
+        // No matching case
+}</code></pre>
+
+        <h3>Example: Days of the Week</h3>
+
+        <pre><code>let day = 3;
+
+switch (day) {
+
+    case 1:
+        console.log("Monday");
+        break;
+
+    case 2:
+        console.log("Tuesday");
+        break;
+
+    case 3:
+        console.log("Wednesday");
+        break;
+
+    default:
+        console.log("Invalid day");
+}</code></pre>
+
+        <h3>Important Keywords</h3>
+
+        <ul>
+            <li><strong>switch:</strong> Starts the selection structure.</li>
+            <li><strong>case:</strong> Defines a possible value.</li>
+            <li><strong>break:</strong> Exits the switch.</li>
+            <li><strong>default:</strong> Runs when no case matches.</li>
+        </ul>
+
+        <h3>What is Fall-through?</h3>
+
+        <pre><code>let value = 1;
+
+switch (value) {
+    case 1:
+        console.log("One");
+
+    case 2:
+        console.log("Two");
+        break;
+}</code></pre>
+
+        <p>
+            Without break, execution continues into the next case.
+            This behavior is called fall-through.
+        </p>
+
+        <div class="output" id="switchOutput"></div>
+    </section>
+
+    <!-- ================= PART 09 ================= -->
+    <section class="card lesson" id="ternary">
+        <span class="part-label">PART 09 · INTERMEDIATE</span>
+        <h2>Ternary Operator</h2>
+
+        <p>
+            The ternary operator is a compact alternative to a simple
+            if...else expression.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <pre><code>condition ? valueIfTrue : valueIfFalse;</code></pre>
+
+        <h3>Example</h3>
+
+        <pre><code>let age = 20;
+
+let result = age >= 18 ? "Adult" : "Minor";
+
+console.log(result);</code></pre>
+
+        <h3>Same Logic Using if...else</h3>
+
+        <pre><code>let age = 20;
+let result;
+
+if (age >= 18) {
+    result = "Adult";
+} else {
+    result = "Minor";
+}</code></pre>
+
+        <div class="note">
+            Use ternary for simple decisions. Avoid deeply nested ternary
+            expressions because they reduce readability.
+        </div>
+
+        <div class="output" id="ternaryOutput"></div>
+    </section>
+
+    <!-- ================= PART 10 ================= -->
+    <section class="card lesson" id="truthy">
+        <span class="part-label">PART 10 · ADVANCED</span>
+        <h2>Truthy and Falsy Values</h2>
+
+        <p>
+            JavaScript can evaluate values directly as conditions.
+            Falsy values behave like false; other values are generally truthy.
+        </p>
+
+        <h3>Falsy Values</h3>
+
+        <ul>
+            <li>false</li>
+            <li>0 and -0</li>
+            <li>0n</li>
+            <li>Empty string: ""</li>
+            <li>null</li>
+            <li>undefined</li>
+            <li>NaN</li>
+        </ul>
+
+        <h3>Example</h3>
+
+        <pre><code>let username = "";
+
+if (username) {
+    console.log("Username exists.");
+} else {
+    console.log("Username is empty.");
+}</code></pre>
+
+        <h3>Truthy Examples</h3>
+
+        <pre><code>Boolean("Hello"); // true
+Boolean(100);     // true
+Boolean([]);      // true
+Boolean({});      // true
+
+Boolean("");      // false
+Boolean(0);       // false
+Boolean(null);    // false</code></pre>
+
+        <div class="warning">
+            Empty arrays [] and empty objects {} are truthy in JavaScript.
+            This is a common beginner mistake.
+        </div>
+
+        <div class="output" id="truthyOutput"></div>
+    </section>
+
+    <!-- ================= PART 11 ================= -->
+    <section class="card lesson" id="short-circuit">
+        <span class="part-label">PART 11 · ADVANCED</span>
+        <h2>Short-Circuit Evaluation</h2>
+
+        <p>
+            Logical operators can stop evaluating as soon as the
+            final result is determined.
+        </p>
+
+        <h3>OR Short-Circuit</h3>
+
+        <pre><code>let username = "";
+
+let displayName = username || "Guest";
+
+console.log(displayName);
+
+// Output: Guest</code></pre>
+
+        <h3>AND Short-Circuit</h3>
+
+        <pre><code>let isLoggedIn = true;
+
+isLoggedIn && console.log("Welcome!");</code></pre>
+
+        <h3>Nullish Coalescing Operator (??)</h3>
+
+        <p>
+            The ?? operator uses the right-hand value only when the
+            left-hand value is null or undefined.
+        </p>
+
+        <pre><code>let username = "";
+
+let result = username ?? "Guest";
+
+console.log(result);
+
+// Output: ""</code></pre>
+
+        <div class="note">
+            Difference: || treats all falsy values as fallback.
+            ?? treats only null and undefined as fallback.
+        </div>
+
+        <div class="output" id="shortCircuitOutput"></div>
+    </section>
+
+    <!-- ================= PART 12 ================= -->
+    <section class="card lesson" id="operator-precedence">
+        <span class="part-label">PART 12 · ADVANCED</span>
+        <h2>Operator Precedence in Conditions</h2>
+
+        <p>
+            Operator precedence determines which operation is evaluated first.
+            Parentheses can make the intended logic clearer.
+        </p>
+
+        <pre><code>let result = true || false && false;
+
+console.log(result);
+
+// && is evaluated before ||
+// Output: true</code></pre>
+
+        <h3>Using Parentheses</h3>
+
+        <pre><code>let a = true;
+let b = false;
+let c = false;
+
+let result = (a || b) && c;
+
+console.log(result);
+
+// Output: false</code></pre>
+
+        <div class="note">
+            When conditions become complex, use parentheses instead of
+            relying on memory of operator precedence.
+        </div>
+
+        <div class="output" id="precedenceOutput"></div>
+    </section>
+
+    <!-- ================= PART 13 ================= -->
+    <section class="card lesson" id="practical">
+        <span class="part-label">PART 13 · PRACTICAL APPLICATION</span>
+        <h2>Real-World Examples</h2>
+
+        <h3>Example 01: Positive, Negative or Zero</h3>
+
+        <pre><code>let number = -8;
+
+if (number > 0) {
+    console.log("Positive");
+} else if (number < 0) {
+    console.log("Negative");
+} else {
+    console.log("Zero");
+}</code></pre>
+
+        <h3>Example 02: Login Validation</h3>
+
+        <pre><code>let username = "admin";
+let password = "12345";
+
+if (
+    username === "admin" &&
+    password === "12345"
+) {
+    console.log("Login successful");
+} else {
+    console.log("Invalid credentials");
+}</code></pre>
+
+        <h3>Example 03: Even or Odd</h3>
+
+        <pre><code>let number = 14;
+
+if (number % 2 === 0) {
+    console.log("Even");
+} else {
+    console.log("Odd");
+}</code></pre>
+
+        <h3>Example 04: Age Category</h3>
+
+        <pre><code>let age = 36;
+
+if (age < 13) {
+    console.log("Child");
+} else if (age < 20) {
+    console.log("Teenager");
+} else if (age < 60) {
+    console.log("Adult");
+} else {
+    console.log("Senior Citizen");
+}</code></pre>
+
+        <h3>Example 05: Electricity Consumption</h3>
+
+        <pre><code>let units = 150;
+
+if (units <= 100) {
+    console.log("Low consumption");
+} else if (units <= 200) {
+    console.log("Medium consumption");
+} else {
+    console.log("High consumption");
+}</code></pre>
+
+        <div class="output" id="practicalOutput"></div>
+    </section>
+
+    <!-- ================= PART 14 ================= -->
+    <section class="card lesson" id="common-mistakes">
+        <span class="part-label">PART 14 · DEBUGGING</span>
+        <h2>Common Mistakes</h2>
+
+        <h3>Mistake 01: Assignment instead of comparison</h3>
+
+        <pre><code>let age = 18;
+
+// Incorrect: age = 20 is assignment
+// if (age = 20) { }
+
+// Correct:
+if (age === 20) {
+    console.log("Age is 20");
+}</code></pre>
+
+        <h3>Mistake 02: Using == instead of ===</h3>
+
+        <pre><code>console.log(10 == "10");  // true
+console.log(10 === "10"); // false</code></pre>
+
+        <h3>Mistake 03: Wrong condition order</h3>
+
+        <pre><code>let marks = 90;
+
+// Incorrect ordering:
+if (marks >= 33) {
+    console.log("Pass");
+} else if (marks >= 80) {
+    console.log("A+");
+}</code></pre>
+
+        <p>
+            The second condition never runs for marks of 90 because the
+            first condition is already true.
+        </p>
+
+        <h3>Mistake 04: Forgetting break</h3>
+
+        <pre><code>switch (2) {
+    case 1:
+        console.log("One");
+        break;
+
+    case 2:
+        console.log("Two");
+        break;
+
+    default:
+        console.log("Other");
+}</code></pre>
+
+        <div class="output" id="mistakesOutput"></div>
+    </section>
+
+    <!-- ================= PART 15 ================= -->
+    <section class="card lesson" id="best-practices">
+        <span class="part-label">PART 15 · PROFESSIONAL PRACTICE</span>
+        <h2>Best Practices</h2>
+
+        <ul class="check-list">
+            <li>Prefer strict equality (===).</li>
+            <li>Use meaningful variable names.</li>
+            <li>Keep conditions readable.</li>
+            <li>Use braces even for single-line blocks.</li>
+            <li>Avoid unnecessary nested conditions.</li>
+            <li>Place specific conditions before general ones.</li>
+            <li>Use switch for suitable fixed-value cases.</li>
+            <li>Use ternary for simple expressions.</li>
+            <li>Validate user input before processing.</li>
+            <li>Use parentheses for complex logical expressions.</li>
+        </ul>
+
+        <div class="output" id="bestOutput"></div>
+    </section>
+
+    <!-- ================= PART 16 ================= -->
+    <section class="card lesson" id="playground">
+        <span class="part-label">PART 16 · INTERACTIVE PRACTICE</span>
+        <h2>Student Grading System</h2>
+
+        <p>
+            Enter your marks to test your knowledge of if, else if and else.
+        </p>
+
+        <label for="marksInput">Enter Marks (0–100)</label>
+
+        <input
+            type="number"
+            id="marksInput"
+            min="0"
+            max="100"
+            placeholder="Example: 78"
+        >
+
+        <div class="button-group">
+            <button id="checkMarksButton">Check Grade</button>
+            <button id="clearMarksButton" class="secondary-button">
+                Clear
+            </button>
+        </div>
+
+        <div class="output" id="marksOutput">
+            Your result will appear here.
+        </div>
+    </section>
+
+    <!-- ================= PART 17 ================= -->
+    <section class="card lesson" id="challenges">
+        <span class="part-label">PART 17 · YOUR HOMEWORK</span>
+        <h2>Coding Challenges</h2>
+
+        <p>Complete these exercises without looking at the solutions.</p>
+
+        <ol class="challenge-list">
+            <li>Determine whether a number is positive, negative or zero.</li>
+            <li>Determine whether a number is even or odd.</li>
+            <li>Find the largest of three numbers.</li>
+            <li>Create a student grading system.</li>
+            <li>Use switch to display the name of a weekday.</li>
+            <li>Use nested if to verify age and identity.</li>
+            <li>Use ternary to determine adult or minor.</li>
+            <li>Create a simple login validation example.</li>
+            <li>Check whether a number is divisible by both 3 and 5.</li>
+            <li>Build a simple electricity usage category system.</li>
+        </ol>
+
+        <div class="note">
+            Try solving each exercise independently. Understanding the
+            logic is more important than memorizing the code.
+        </div>
+    </section>
+
+    <!-- ================= PART 18 ================= -->
+    <section class="card lesson" id="summary">
+        <span class="part-label">PART 18 · REVISION</span>
+        <h2>Chapter Summary</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Concept</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>if</td><td>Check one condition</td></tr>
+                <tr><td>if...else</td><td>Choose between two paths</td></tr>
+                <tr><td>else if</td><td>Check multiple conditions</td></tr>
+                <tr><td>Nested if</td><td>Condition inside condition</td></tr>
+                <tr><td>switch</td><td>Compare fixed case values</td></tr>
+                <tr><td>break</td><td>Exit switch or loop</td></tr>
+                <tr><td>default</td><td>Fallback switch case</td></tr>
+                <tr><td>Ternary</td><td>Short conditional expression</td></tr>
+                <tr><td>&amp;&amp;</td><td>Logical AND</td></tr>
+                <tr><td>||</td><td>Logical OR</td></tr>
+                <tr><td>!</td><td>Logical NOT</td></tr>
+                <tr><td>??</td><td>Nullish fallback</td></tr>
+            </tbody>
+        </table>
+
+        <h3>What You Learned</h3>
+
+        <ul>
+            <li>How JavaScript makes decisions.</li>
+            <li>How to write conditional logic.</li>
+            <li>How to combine multiple conditions.</li>
+            <li>How to use switch and ternary.</li>
+            <li>How to validate input.</li>
+            <li>How to solve real-world problems.</li>
+        </ul>
+
+        <div class="success">
+            <strong>Chapter 05 Completed!</strong>
+            <p>Next Chapter: Loops in JavaScript.</p>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <h3>JavaScript Learning Journey</h3>
+        <p>Bohubrihi Course · Chapter 05</p>
+        <p>Conditional Statements: Basic to Advanced</p>
+    </footer>
+
+</div>
+
+<!-- External JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
