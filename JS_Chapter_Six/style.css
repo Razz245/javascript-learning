@@ -1,0 +1,587 @@
+
+/* ==============================================
+   JAVASCRIPT CHAPTER 06
+   COMPLETE A-Z STUDY GUIDE
+   RESPONSIVE PROFESSIONAL DESIGN
+================================================ */
+
+/* 01. CSS Variables */
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4338ca;
+    --secondary: #0284c7;
+
+    --success: #15803d;
+    --warning: #d97706;
+    --danger: #dc2626;
+
+    --background: #f1f5f9;
+    --surface: #ffffff;
+
+    --text: #1e293b;
+    --muted: #64748b;
+
+    --border: #e2e8f0;
+    --code-background: #0f172a;
+    --code-text: #e2e8f0;
+
+    --radius: 14px;
+    --shadow: 0 5px 25px rgba(15, 23, 42, 0.07);
+}
+
+/* 02. Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.75;
+}
+
+/* 03. Hero */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #1e1b4b,
+        #4338ca,
+        #0284c7
+    );
+
+    color: white;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.hero-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.hero-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.hero-tags span {
+    font-family: monospace;
+    background: rgba(255, 255, 255, 0.13);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+/* 04. Navigation */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 15px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+
+    padding: 8px 12px;
+    border-radius: 8px;
+
+    transition: 0.2s;
+}
+
+.navbar a:hover {
+    background: #eef2ff;
+    color: #312e81;
+}
+
+/* 05. Main Layout */
+
+.container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 22px;
+}
+
+/* 06. Study Cards */
+
+.card {
+    position: relative;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 35px;
+    margin-bottom: 35px;
+
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    color: var(--primary-dark);
+    font-size: 27px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border);
+}
+
+.card h3 {
+    font-size: 19px;
+    color: #334155;
+    margin: 28px 0 14px;
+}
+
+.card p {
+    margin-bottom: 18px;
+}
+
+.card ul,
+.card ol {
+    padding-left: 25px;
+    margin: 18px 0;
+}
+
+.card li {
+    margin-bottom: 10px;
+}
+
+.card code {
+    color: #be123c;
+    background: #fff1f2;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+/* 07. Chapter Number */
+
+.section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    background: #eef2ff;
+    color: var(--primary-dark);
+
+    border-radius: 10px;
+    font-weight: bold;
+
+    margin-bottom: 15px;
+}
+
+/* 08. Code Blocks */
+
+pre {
+    background: var(--code-background);
+    color: var(--code-text);
+
+    padding: 25px;
+    border-radius: 12px;
+
+    margin: 18px 0;
+
+    overflow-x: auto;
+    white-space: pre;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    border: 1px solid #334155;
+}
+
+pre code {
+    background: transparent !important;
+    color: inherit !important;
+
+    padding: 0 !important;
+    border-radius: 0 !important;
+
+    font-family: "Fira Code", "Consolas", monospace;
+    font-size: inherit;
+}
+
+/* 09. Tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 22px 0;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: #eef2ff;
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* 10. Note, Warning, Success */
+
+.note,
+.warning,
+.success {
+    padding: 20px;
+    margin: 22px 0;
+
+    border-radius: 10px;
+    border-left: 5px solid;
+}
+
+.note {
+    background: #eff6ff;
+    border-color: #0284c7;
+}
+
+.warning {
+    background: #fffbeb;
+    border-color: #d97706;
+}
+
+.success {
+    background: #f0fdf4;
+    border-color: #15803d;
+}
+
+/* 11. Output Boxes */
+
+.output {
+    background: #ecfdf5;
+    color: #166534;
+
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+
+    padding: 20px;
+    margin: 22px 0;
+
+    min-height: 65px;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    font-family: "Fira Code", "Consolas", monospace;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.output.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+.output.result {
+    background: #eff6ff;
+    color: #1e40af;
+    border-color: #bfdbfe;
+}
+
+/* 12. Buttons */
+
+button {
+    display: inline-block;
+
+    border: none;
+    border-radius: 9px;
+
+    background: var(--primary);
+    color: white;
+
+    padding: 13px 22px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    margin: 6px 6px 6px 0;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button.secondary {
+    background: #64748b;
+}
+
+button.secondary:hover {
+    background: #475569;
+}
+
+/* 13. Inputs */
+
+input[type="number"],
+input[type="text"] {
+    display: block;
+
+    width: 100%;
+    max-width: 450px;
+
+    padding: 14px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+
+    background: white;
+    color: var(--text);
+
+    margin: 12px 0 20px;
+
+    font-size: 16px;
+}
+
+input:focus {
+    outline: 2px solid #818cf8;
+    border-color: var(--primary);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* 14. Quiz */
+
+.quiz-question {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+
+    padding: 22px;
+    margin: 20px 0;
+
+    border-radius: 10px;
+}
+
+.quiz-question p {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.quiz-question label {
+    display: block;
+    font-weight: normal;
+    margin: 12px 0;
+    cursor: pointer;
+}
+
+.quiz-question input[type="radio"] {
+    margin-right: 10px;
+}
+
+/* 15. Footer */
+
+.footer {
+    background: #0f172a;
+    color: white;
+
+    padding: 55px 20px;
+    margin: 45px 0 20px;
+
+    text-align: center;
+    border-radius: 15px;
+}
+
+.footer h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    color: #cbd5e1;
+    margin: 8px 0;
+}
+
+/* 16. Responsive Design */
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .container {
+        padding: 0 12px;
+        margin: 25px auto;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .card h2 {
+        font-size: 23px;
+    }
+
+    .card h3 {
+        font-size: 18px;
+    }
+
+    pre {
+        padding: 17px;
+        font-size: 13px;
+    }
+
+    .navbar {
+        position: static;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+}
+
+/* 17. Small Screens */
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-tags span {
+        font-size: 12px;
+        padding: 7px 11px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card h2 {
+        font-size: 21px;
+    }
+
+    button {
+        width: 100%;
+        margin: 6px 0;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+        max-width: 100%;
+    }
+
+    .output {
+        font-size: 12px;
+        padding: 15px;
+    }
+}
+
+/* 18. Print Mode */
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .hero {
+        background: white;
+        color: black;
+        padding: 20px;
+    }
+
+    .navbar,
+    button,
+    input {
+        display: none !important;
+    }
+
+    .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .card {
+        box-shadow: none;
+        break-inside: avoid;
+        border: 1px solid #ddd;
+    }
+
+    pre {
+        background: #f1f5f9;
+        color: black;
+        white-space: pre-wrap;
+    }
+}

@@ -1,0 +1,1314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JavaScript Loops Complete A to Z Study Guide">
+    <title>JavaScript Chapter 06 | Loops A-Z</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-inner">
+        <span class="badge">JAVASCRIPT MASTERCLASS • CHAPTER 06</span>
+        <h1>Loops: A to Z</h1>
+        <p>Basic to Advanced • Theory • Examples • Practice • Interactive Lab</p>
+        <div class="hero-tags">
+            <span>for</span>
+            <span>while</span>
+            <span>do...while</span>
+            <span>for...of</span>
+            <span>for...in</span>
+            <span>Nested Loops</span>
+        </div>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="#intro">Intro</a>
+    <a href="#for">For</a>
+    <a href="#while">While</a>
+    <a href="#dowhile">Do While</a>
+    <a href="#iteration">Iteration</a>
+    <a href="#control">Control Flow</a>
+    <a href="#advanced">Advanced</a>
+    <a href="#lab">Practice Lab</a>
+    <a href="#quiz">Quiz</a>
+</nav>
+
+<main class="container">
+
+<!-- CHAPTER 01 -->
+<section class="card" id="intro">
+    <div class="section-number">01</div>
+    <h2>Introduction to Loops</h2>
+
+    <p>
+        A loop is a programming structure that repeats a block of code
+        while a condition is true or for a specified number of iterations.
+    </p>
+
+    <h3>Without a Loop</h3>
+    <pre><code>console.log(1);
+console.log(2);
+console.log(3);
+console.log(4);
+console.log(5);</code></pre>
+
+    <h3>With a Loop</h3>
+    <pre><code>for (let i = 1; i &lt;= 5; i++) {
+    console.log(i);
+}</code></pre>
+
+    <div class="note">
+        <strong>Why loops?</strong>
+        Reduce repetitive code, automate tasks, process collections,
+        search data and build efficient algorithms.
+    </div>
+
+    <h3>Loop Terminology</h3>
+    <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Iteration</td><td>One execution cycle of a loop</td></tr>
+        <tr><td>Counter</td><td>Variable used to track iterations</td></tr>
+        <tr><td>Condition</td><td>Expression that determines continuation</td></tr>
+        <tr><td>Initialization</td><td>Initial setup of a counter or variable</td></tr>
+        <tr><td>Update</td><td>Change to the variable during iteration</td></tr>
+        <tr><td>Infinite Loop</td><td>A loop that does not stop as intended</td></tr>
+        <tr><td>Nested Loop</td><td>A loop inside another loop</td></tr>
+    </table>
+
+    <button onclick="runIntro()">Run Introduction</button>
+    <div class="output" id="introOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 02 -->
+<section class="card" id="for">
+    <div class="section-number">02</div>
+    <h2>for Loop</h2>
+
+    <p>
+        A for loop is commonly used when the number of iterations
+        or the iteration pattern is known.
+    </p>
+
+    <h3>Syntax</h3>
+    <pre><code>for (initialization; condition; update) {
+    // Loop body
+}</code></pre>
+
+    <h3>Execution Order</h3>
+    <pre><code>Initialization → Condition → Body → Update
+                     ↑                 |
+                     └─────────────────┘
+
+Condition false → Exit Loop</code></pre>
+
+    <h3>Basic Counting</h3>
+    <pre><code>for (let i = 1; i &lt;= 5; i++) {
+    console.log(i);
+}</code></pre>
+
+    <h3>Start from Zero</h3>
+    <pre><code>for (let i = 0; i &lt; 5; i++) {
+    console.log(i);
+}</code></pre>
+
+    <h3>Reverse Counting</h3>
+    <pre><code>for (let i = 10; i &gt;= 1; i--) {
+    console.log(i);
+}</code></pre>
+
+    <h3>Increment by 2</h3>
+    <pre><code>for (let i = 0; i &lt;= 10; i += 2) {
+    console.log(i);
+}</code></pre>
+
+    <h3>Increment by 5</h3>
+    <pre><code>for (let i = 0; i &lt;= 50; i += 5) {
+    console.log(i);
+}</code></pre>
+
+    <h3>Multiple Variables</h3>
+    <pre><code>for (let i = 0, j = 10; i &lt;= 5; i++, j--) {
+    console.log(i, j);
+}</code></pre>
+
+    <h3>Omitting Parts of a for Loop</h3>
+    <pre><code>let i = 1;
+
+for (; i &lt;= 5;) {
+    console.log(i);
+    i++;
+}</code></pre>
+
+    <div class="warning">
+        When omitting the update expression, remember to update the
+        counter inside the body. Otherwise, the loop may never stop.
+    </div>
+
+    <button onclick="runFor()">Run For Loop Examples</button>
+    <div class="output" id="forOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 03 -->
+<section class="card">
+    <div class="section-number">03</div>
+    <h2>for Loop: Condition and Boundaries</h2>
+
+    <h3>Less Than vs Less Than or Equal</h3>
+    <pre><code>for (let i = 0; i &lt; 5; i++) {
+    console.log(i);
+}
+
+// 0, 1, 2, 3, 4
+
+for (let i = 0; i &lt;= 5; i++) {
+    console.log(i);
+}
+
+// 0, 1, 2, 3, 4, 5</code></pre>
+
+    <h3>Off-by-One Error</h3>
+    <p>
+        An off-by-one error happens when a loop executes one iteration
+        more or less than expected.
+    </p>
+
+    <h3>Array Boundary</h3>
+    <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+for (let i = 0; i &lt; fruits.length; i++) {
+    console.log(fruits[i]);
+}</code></pre>
+
+    <div class="note">
+        Array indexes start at 0. The last valid index is
+        array.length - 1.
+    </div>
+
+    <button onclick="runBoundaries()">Run Boundary Examples</button>
+    <div class="output" id="boundaryOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 04 -->
+<section class="card" id="while">
+    <div class="section-number">04</div>
+    <h2>while Loop</h2>
+
+    <p>
+        A while loop checks its condition before executing its body.
+        If the condition is initially false, the body runs zero times.
+    </p>
+
+    <h3>Syntax</h3>
+    <pre><code>while (condition) {
+    // Loop body
+}</code></pre>
+
+    <h3>Basic Example</h3>
+    <pre><code>let i = 1;
+
+while (i &lt;= 5) {
+    console.log(i);
+    i++;
+}</code></pre>
+
+    <h3>Countdown</h3>
+    <pre><code>let countdown = 5;
+
+while (countdown &gt; 0) {
+    console.log(countdown);
+    countdown--;
+}
+
+console.log("Go!");</code></pre>
+
+    <h3>Condition Initially False</h3>
+    <pre><code>let i = 10;
+
+while (i &lt; 5) {
+    console.log("This never runs");
+}</code></pre>
+
+    <div class="note">
+        while loops are useful when the number of repetitions depends
+        on a changing condition rather than a fixed count.
+    </div>
+
+    <button onclick="runWhile()">Run While Examples</button>
+    <div class="output" id="whileOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 05 -->
+<section class="card" id="dowhile">
+    <div class="section-number">05</div>
+    <h2>do...while Loop</h2>
+
+    <p>
+        A do...while loop executes its body first and checks the condition
+        afterward. Therefore, the body executes at least once.
+    </p>
+
+    <h3>Syntax</h3>
+    <pre><code>do {
+    // Loop body
+} while (condition);</code></pre>
+
+    <h3>Basic Example</h3>
+    <pre><code>let i = 1;
+
+do {
+    console.log(i);
+    i++;
+} while (i &lt;= 5);</code></pre>
+
+    <h3>False Condition</h3>
+    <pre><code>let i = 10;
+
+do {
+    console.log("Runs once");
+} while (i &lt; 5);</code></pre>
+
+    <h3>Comparison</h3>
+    <table>
+        <tr><th>Loop</th><th>Condition Check</th><th>Minimum Runs</th></tr>
+        <tr><td>for</td><td>Before body</td><td>0</td></tr>
+        <tr><td>while</td><td>Before body</td><td>0</td></tr>
+        <tr><td>do...while</td><td>After body</td><td>1</td></tr>
+    </table>
+
+    <button onclick="runDoWhile()">Run Do While</button>
+    <div class="output" id="doWhileOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 06 -->
+<section class="card" id="iteration">
+    <div class="section-number">06</div>
+    <h2>for...of Loop</h2>
+
+    <p>
+        for...of iterates over values from iterable objects such as
+        arrays, strings, maps, sets and other iterable collections.
+    </p>
+
+    <h3>Array</h3>
+    <pre><code>const numbers = [10, 20, 30];
+
+for (const number of numbers) {
+    console.log(number);
+}</code></pre>
+
+    <h3>String</h3>
+    <pre><code>for (const character of "JavaScript") {
+    console.log(character);
+}</code></pre>
+
+    <h3>Sum with for...of</h3>
+    <pre><code>const numbers = [10, 20, 30];
+let sum = 0;
+
+for (const number of numbers) {
+    sum += number;
+}
+
+console.log(sum); // 60</code></pre>
+
+    <h3>Set</h3>
+    <pre><code>const uniqueNumbers = new Set([1, 2, 2, 3]);
+
+for (const number of uniqueNumbers) {
+    console.log(number);
+}</code></pre>
+
+    <h3>Map</h3>
+    <pre><code>const user = new Map([
+    ["name", "Rahim"],
+    ["age", 25]
+]);
+
+for (const [key, value] of user) {
+    console.log(key, value);
+}</code></pre>
+
+    <div class="note">
+        for...of returns values. It is usually a clean choice when
+        you do not need an array index.
+    </div>
+
+    <button onclick="runForOf()">Run for...of</button>
+    <div class="output" id="forOfOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 07 -->
+<section class="card">
+    <div class="section-number">07</div>
+    <h2>for...in Loop</h2>
+
+    <p>
+        for...in iterates over enumerable property keys of an object,
+        including enumerable inherited properties.
+    </p>
+
+    <h3>Object Example</h3>
+    <pre><code>const person = {
+    name: "Rahim",
+    age: 25,
+    city: "Chattogram"
+};
+
+for (const key in person) {
+    console.log(key, person[key]);
+}</code></pre>
+
+    <h3>Object.keys</h3>
+    <pre><code>const person = {
+    name: "Rahim",
+    age: 25
+};
+
+for (const key of Object.keys(person)) {
+    console.log(key);
+}</code></pre>
+
+    <h3>Object.entries</h3>
+    <pre><code>for (const [key, value] of Object.entries(person)) {
+    console.log(key, value);
+}</code></pre>
+
+    <div class="warning">
+        Avoid for...in for normal array value iteration.
+        Use for...of, a traditional for loop, or array methods.
+    </div>
+
+    <button onclick="runForIn()">Run for...in</button>
+    <div class="output" id="forInOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 08 -->
+<section class="card">
+    <div class="section-number">08</div>
+    <h2>Array Iteration Methods</h2>
+
+    <h3>forEach</h3>
+    <pre><code>const numbers = [1, 2, 3];
+
+numbers.forEach((number, index) =&gt; {
+    console.log(index, number);
+});</code></pre>
+
+    <h3>map</h3>
+    <pre><code>const numbers = [1, 2, 3];
+
+const doubled = numbers.map(number =&gt; number * 2);
+
+console.log(doubled); // [2, 4, 6]</code></pre>
+
+    <h3>filter</h3>
+    <pre><code>const numbers = [1, 2, 3, 4, 5, 6];
+
+const evenNumbers = numbers.filter(number =&gt; number % 2 === 0);
+
+console.log(evenNumbers); // [2, 4, 6]</code></pre>
+
+    <h3>reduce</h3>
+    <pre><code>const numbers = [10, 20, 30];
+
+const sum = numbers.reduce((total, number) =&gt; {
+    return total + number;
+}, 0);
+
+console.log(sum); // 60</code></pre>
+
+    <table>
+        <tr><th>Method</th><th>Purpose</th></tr>
+        <tr><td>forEach</td><td>Execute a callback for each element</td></tr>
+        <tr><td>map</td><td>Create a transformed array</td></tr>
+        <tr><td>filter</td><td>Create an array of matching elements</td></tr>
+        <tr><td>reduce</td><td>Combine elements into one result</td></tr>
+        <tr><td>find</td><td>Return the first matching element</td></tr>
+        <tr><td>some</td><td>Check whether any element matches</td></tr>
+        <tr><td>every</td><td>Check whether all elements match</td></tr>
+    </table>
+
+    <div class="note">
+        These are array methods, not loop statements.
+        They use callback functions and provide useful iteration patterns.
+    </div>
+
+    <button onclick="runArrayMethods()">Run Array Methods</button>
+    <div class="output" id="arrayMethodsOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 09 -->
+<section class="card" id="control">
+    <div class="section-number">09</div>
+    <h2>break Statement</h2>
+
+    <p>
+        break immediately exits the nearest enclosing loop or switch.
+    </p>
+
+    <pre><code>for (let i = 1; i &lt;= 10; i++) {
+    if (i === 5) {
+        break;
+    }
+
+    console.log(i);
+}</code></pre>
+
+    <h3>Search an Array</h3>
+    <pre><code>const numbers = [10, 20, 30, 40];
+const target = 30;
+
+for (let i = 0; i &lt; numbers.length; i++) {
+    if (numbers[i] === target) {
+        console.log("Found at index:", i);
+        break;
+    }
+}</code></pre>
+
+    <button onclick="runBreak()">Run Break</button>
+    <div class="output" id="breakOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 10 -->
+<section class="card">
+    <div class="section-number">10</div>
+    <h2>continue Statement</h2>
+
+    <p>
+        continue skips the remaining code in the current iteration
+        and moves to the next iteration.
+    </p>
+
+    <h3>Skip 5</h3>
+    <pre><code>for (let i = 1; i &lt;= 10; i++) {
+    if (i === 5) {
+        continue;
+    }
+
+    console.log(i);
+}</code></pre>
+
+    <h3>Print Even Numbers</h3>
+    <pre><code>for (let i = 1; i &lt;= 20; i++) {
+    if (i % 2 !== 0) {
+        continue;
+    }
+
+    console.log(i);
+}</code></pre>
+
+    <button onclick="runContinue()">Run Continue</button>
+    <div class="output" id="continueOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 11 -->
+<section class="card">
+    <div class="section-number">11</div>
+    <h2>Nested Loops</h2>
+
+    <p>
+        A nested loop is a loop inside another loop.
+        The inner loop generally completes all its iterations
+        for each iteration of the outer loop.
+    </p>
+
+    <h3>Nested for Loop</h3>
+    <pre><code>for (let i = 1; i &lt;= 3; i++) {
+    for (let j = 1; j &lt;= 3; j++) {
+        console.log(i, j);
+    }
+}</code></pre>
+
+    <h3>Multiplication Table</h3>
+    <pre><code>for (let i = 1; i &lt;= 5; i++) {
+    for (let j = 1; j &lt;= 10; j++) {
+        console.log(`${i} x ${j} = ${i * j}`);
+    }
+}</code></pre>
+
+    <h3>Star Triangle</h3>
+    <pre><code>for (let i = 1; i &lt;= 5; i++) {
+    let row = "";
+
+    for (let j = 1; j &lt;= i; j++) {
+        row += "* ";
+    }
+
+    console.log(row);
+}</code></pre>
+
+    <button onclick="runNested()">Run Nested Loops</button>
+    <div class="output" id="nestedOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 12 -->
+<section class="card">
+    <div class="section-number">12</div>
+    <h2>Looping Through Multidimensional Arrays</h2>
+
+    <h3>Two-Dimensional Array</h3>
+    <pre><code>const matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+];
+
+for (let row = 0; row &lt; matrix.length; row++) {
+    for (let col = 0; col &lt; matrix[row].length; col++) {
+        console.log(matrix[row][col]);
+    }
+}</code></pre>
+
+    <h3>for...of Version</h3>
+    <pre><code>for (const row of matrix) {
+    for (const value of row) {
+        console.log(value);
+    }
+}</code></pre>
+
+    <button onclick="runMatrix()">Run Matrix</button>
+    <div class="output" id="matrixOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 13 -->
+<section class="card">
+    <div class="section-number">13</div>
+    <h2>Looping Through Strings</h2>
+
+    <h3>Count Characters</h3>
+    <pre><code>const word = "JavaScript";
+let count = 0;
+
+for (const character of word) {
+    count++;
+}
+
+console.log(count);</code></pre>
+
+    <h3>Count Vowels</h3>
+    <pre><code>const word = "javascript";
+let vowels = 0;
+
+for (const character of word) {
+    if ("aeiou".includes(character)) {
+        vowels++;
+    }
+}
+
+console.log(vowels);</code></pre>
+
+    <h3>Reverse a String</h3>
+    <pre><code>const word = "hello";
+let reversed = "";
+
+for (let i = word.length - 1; i &gt;= 0; i--) {
+    reversed += word[i];
+}
+
+console.log(reversed);</code></pre>
+
+    <div class="note">
+        for...of iterates Unicode code points, while traditional
+        string indexing accesses UTF-16 code units.
+        Complex emoji can contain multiple code points or code units.
+    </div>
+
+    <button onclick="runStrings()">Run String Examples</button>
+    <div class="output" id="stringOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 14 -->
+<section class="card">
+    <div class="section-number">14</div>
+    <h2>Looping Through Objects</h2>
+
+    <h3>Object.keys</h3>
+    <pre><code>const user = {
+    name: "Rahim",
+    age: 25,
+    city: "Chattogram"
+};
+
+for (const key of Object.keys(user)) {
+    console.log(key);
+}</code></pre>
+
+    <h3>Object.values</h3>
+    <pre><code>for (const value of Object.values(user)) {
+    console.log(value);
+}</code></pre>
+
+    <h3>Object.entries</h3>
+    <pre><code>for (const [key, value] of Object.entries(user)) {
+    console.log(key, value);
+}</code></pre>
+
+    <button onclick="runObjects()">Run Object Iteration</button>
+    <div class="output" id="objectOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 15 -->
+<section class="card">
+    <div class="section-number">15</div>
+    <h2>Loop Scope: let, const and var</h2>
+
+    <h3>let in a Loop</h3>
+    <pre><code>for (let i = 0; i &lt; 3; i++) {
+    console.log(i);
+}
+
+// console.log(i); // ReferenceError</code></pre>
+
+    <h3>var in a Loop</h3>
+    <pre><code>for (var i = 0; i &lt; 3; i++) {
+    console.log(i);
+}
+
+console.log(i); // 3</code></pre>
+
+    <h3>const in for...of</h3>
+    <pre><code>const numbers = [10, 20, 30];
+
+for (const number of numbers) {
+    console.log(number);
+}</code></pre>
+
+    <div class="note">
+        const prevents reassignment of the loop variable binding.
+        It works with for...of and for...in, but not with a traditional
+        for loop that updates the same counter using i++.
+    </div>
+</section>
+
+<!-- CHAPTER 16 -->
+<section class="card">
+    <div class="section-number">16</div>
+    <h2>Looping with Functions</h2>
+
+    <h3>Sum Function</h3>
+    <pre><code>function sumNumbers(numbers) {
+    let sum = 0;
+
+    for (const number of numbers) {
+        sum += number;
+    }
+
+    return sum;
+}
+
+console.log(sumNumbers([1, 2, 3, 4]));</code></pre>
+
+    <h3>Find Maximum</h3>
+    <pre><code>function findMaximum(numbers) {
+    if (numbers.length === 0) {
+        return undefined;
+    }
+
+    let maximum = numbers[0];
+
+    for (const number of numbers) {
+        if (number &gt; maximum) {
+            maximum = number;
+        }
+    }
+
+    return maximum;
+}</code></pre>
+
+    <h3>Count Matching Values</h3>
+    <pre><code>function countEven(numbers) {
+    let count = 0;
+
+    for (const number of numbers) {
+        if (number % 2 === 0) {
+            count++;
+        }
+    }
+
+    return count;
+}</code></pre>
+
+    <button onclick="runFunctions()">Run Function Examples</button>
+    <div class="output" id="functionOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 17 -->
+<section class="card">
+    <div class="section-number">17</div>
+    <h2>break, continue and Labels</h2>
+
+    <h3>break in Nested Loops</h3>
+    <pre><code>for (let i = 1; i &lt;= 3; i++) {
+    for (let j = 1; j &lt;= 3; j++) {
+        if (j === 2) {
+            break;
+        }
+
+        console.log(i, j);
+    }
+}</code></pre>
+
+    <h3>Labelled break</h3>
+    <pre><code>outerLoop:
+for (let i = 1; i &lt;= 3; i++) {
+    for (let j = 1; j &lt;= 3; j++) {
+        if (i === 2 &amp;&amp; j === 2) {
+            break outerLoop;
+        }
+
+        console.log(i, j);
+    }
+}</code></pre>
+
+    <h3>Labelled continue</h3>
+    <pre><code>outerLoop:
+for (let i = 1; i &lt;= 3; i++) {
+    for (let j = 1; j &lt;= 3; j++) {
+        if (j === 2) {
+            continue outerLoop;
+        }
+
+        console.log(i, j);
+    }
+}</code></pre>
+
+    <div class="warning">
+        Labels are valid JavaScript, but excessive use can make code
+        harder to understand. Prefer functions and clear loop logic.
+    </div>
+
+    <button onclick="runLabels()">Run Label Examples</button>
+    <div class="output" id="labelOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 18 -->
+<section class="card" id="advanced">
+    <div class="section-number">18</div>
+    <h2>Advanced Loop Concepts</h2>
+
+    <h3>Looping Over Sparse Arrays</h3>
+    <pre><code>const values = [10, , 30];
+
+for (let i = 0; i &lt; values.length; i++) {
+    console.log(i, values[i]);
+}
+
+for (const value of values) {
+    console.log(value);
+}</code></pre>
+
+    <p>
+        An index-based loop can access a missing array slot as undefined.
+        for...of also yields undefined for an empty slot.
+        Methods such as forEach usually skip empty slots.
+    </p>
+
+    <h3>Loop with Optional Update Logic</h3>
+    <pre><code>let i = 0;
+
+for (;;) {
+    if (i &gt;= 5) {
+        break;
+    }
+
+    console.log(i);
+    i++;
+}</code></pre>
+
+    <h3>Looping with a Generator</h3>
+    <pre><code>function* numberGenerator() {
+    yield 1;
+    yield 2;
+    yield 3;
+}
+
+for (const number of numberGenerator()) {
+    console.log(number);
+}</code></pre>
+
+    <h3>Looping over a Custom Iterable</h3>
+    <pre><code>const range = {
+    start: 1,
+    end: 5,
+
+    [Symbol.iterator]() {
+        let current = this.start;
+        const end = this.end;
+
+        return {
+            next() {
+                if (current &lt;= end) {
+                    return {
+                        value: current++,
+                        done: false
+                    };
+                }
+
+                return { done: true };
+            }
+        };
+    }
+};
+
+for (const number of range) {
+    console.log(number);
+}</code></pre>
+
+    <button onclick="runAdvanced()">Run Advanced Examples</button>
+    <div class="output" id="advancedOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 19 -->
+<section class="card">
+    <div class="section-number">19</div>
+    <h2>Infinite Loops and Safety</h2>
+
+    <h3>Intentional Infinite Loop</h3>
+    <pre><code>while (true) {
+    // Use a valid exit condition
+    break;
+}</code></pre>
+
+    <h3>Common Infinite Loop Mistake</h3>
+    <pre><code>let i = 0;
+
+while (i &lt; 5) {
+    console.log(i);
+
+    // Missing i++
+}</code></pre>
+
+    <h3>Safe Loop</h3>
+    <pre><code>let i = 0;
+
+while (i &lt; 5) {
+    console.log(i);
+    i++;
+}</code></pre>
+
+    <div class="warning">
+        Never execute an uncontrolled infinite loop in the browser.
+        It can freeze the page or consume CPU resources.
+    </div>
+</section>
+
+<!-- CHAPTER 20 -->
+<section class="card">
+    <div class="section-number">20</div>
+    <h2>Performance and Big O</h2>
+
+    <table>
+        <tr><th>Complexity</th><th>Example</th><th>Growth</th></tr>
+        <tr><td>O(1)</td><td>Single operation</td><td>Constant</td></tr>
+        <tr><td>O(n)</td><td>One loop over n items</td><td>Linear</td></tr>
+        <tr><td>O(n²)</td><td>Two nested n-sized loops</td><td>Quadratic</td></tr>
+        <tr><td>O(log n)</td><td>Repeatedly halving search space</td><td>Logarithmic</td></tr>
+        <tr><td>O(n log n)</td><td>Some efficient sorting algorithms</td><td>Linearithmic</td></tr>
+    </table>
+
+    <h3>O(n)</h3>
+    <pre><code>for (let i = 0; i &lt; n; i++) {
+    console.log(i);
+}</code></pre>
+
+    <h3>O(n²)</h3>
+    <pre><code>for (let i = 0; i &lt; n; i++) {
+    for (let j = 0; j &lt; n; j++) {
+        console.log(i, j);
+    }
+}</code></pre>
+
+    <h3>O(n log n) Example Pattern</h3>
+    <pre><code>for (let i = 1; i &lt; n; i *= 2) {
+    for (let j = 0; j &lt; n; j++) {
+        console.log(i, j);
+    }
+}</code></pre>
+
+    <div class="note">
+        Big O describes how work grows with input size.
+        It does not directly tell you the exact execution time.
+    </div>
+</section>
+
+<!-- CHAPTER 21 -->
+<section class="card">
+    <div class="section-number">21</div>
+    <h2>Practical Algorithms</h2>
+
+    <h3>Factorial</h3>
+    <pre><code>function factorial(number) {
+    if (number &lt; 0 || !Number.isInteger(number)) {
+        return undefined;
+    }
+
+    let result = 1;
+
+    for (let i = 1; i &lt;= number; i++) {
+        result *= i;
+    }
+
+    return result;
+}
+
+console.log(factorial(5)); // 120</code></pre>
+
+    <h3>Prime Number</h3>
+    <pre><code>function isPrime(number) {
+    if (number &lt;= 1) {
+        return false;
+    }
+
+    for (let i = 2; i * i &lt;= number; i++) {
+        if (number % i === 0) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+console.log(isPrime(17));</code></pre>
+
+    <h3>Reverse Number</h3>
+    <pre><code>function reverseNumber(number) {
+    let reversed = 0;
+
+    while (number &gt; 0) {
+        const digit = number % 10;
+        reversed = reversed * 10 + digit;
+        number = Math.floor(number / 10);
+    }
+
+    return reversed;
+}
+
+console.log(reverseNumber(12345));</code></pre>
+
+    <h3>Fibonacci Sequence</h3>
+    <pre><code>function fibonacci(count) {
+    let a = 0;
+    let b = 1;
+    const result = [];
+
+    for (let i = 0; i &lt; count; i++) {
+        result.push(a);
+
+        const next = a + b;
+        a = b;
+        b = next;
+    }
+
+    return result;
+}
+
+console.log(fibonacci(10));</code></pre>
+
+    <h3>Find Largest Number</h3>
+    <pre><code>function findLargest(numbers) {
+    if (numbers.length === 0) {
+        return undefined;
+    }
+
+    let largest = numbers[0];
+
+    for (const number of numbers) {
+        if (number &gt; largest) {
+            largest = number;
+        }
+    }
+
+    return largest;
+}</code></pre>
+
+    <h3>Remove Duplicates</h3>
+    <pre><code>const numbers = [1, 2, 2, 3, 4, 4, 5];
+const unique = [];
+
+for (const number of numbers) {
+    if (!unique.includes(number)) {
+        unique.push(number);
+    }
+}
+
+console.log(unique);</code></pre>
+
+    <h3>Frequency Counter</h3>
+    <pre><code>const items = ["apple", "banana", "apple", "mango", "banana"];
+const frequency = {};
+
+for (const item of items) {
+    frequency[item] = (frequency[item] || 0) + 1;
+}
+
+console.log(frequency);</code></pre>
+
+    <button onclick="runAlgorithms()">Run Algorithms</button>
+    <div class="output" id="algorithmOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 22 -->
+<section class="card">
+    <div class="section-number">22</div>
+    <h2>Common Loop Mistakes</h2>
+
+    <h3>1. Wrong Condition</h3>
+    <pre><code>for (let i = 0; i &lt;= 5; i++) {
+    // Executes 6 times
+}</code></pre>
+
+    <h3>2. Missing Update</h3>
+    <pre><code>let i = 0;
+
+while (i &lt; 5) {
+    console.log(i);
+    i++; // Required
+}</code></pre>
+
+    <h3>3. Wrong Array Boundary</h3>
+    <pre><code>for (let i = 0; i &lt; array.length; i++) {
+    console.log(array[i]);
+}</code></pre>
+
+    <h3>4. Modifying an Array While Iterating</h3>
+    <pre><code>const numbers = [1, 2, 3, 4, 5];
+
+// Removing elements while moving forward
+// can skip elements unexpectedly.</code></pre>
+
+    <h3>5. Using await inside forEach</h3>
+    <pre><code>// This does not wait for all callbacks:
+items.forEach(async item =&gt; {
+    await processItem(item);
+});
+
+// Use a sequential for...of:
+for (const item of items) {
+    await processItem(item);
+}</code></pre>
+
+    <div class="warning">
+        Always verify the starting value, condition, update,
+        array boundaries, and intended exit behavior.
+    </div>
+</section>
+
+<!-- CHAPTER 23 -->
+<section class="card">
+    <div class="section-number">23</div>
+    <h2>Loop Cheat Sheet</h2>
+
+    <table>
+        <tr><th>Loop</th><th>Best Use</th></tr>
+        <tr><td>for</td><td>Index-based or controlled iteration</td></tr>
+        <tr><td>while</td><td>Condition-controlled repetition</td></tr>
+        <tr><td>do...while</td><td>At least one execution required</td></tr>
+        <tr><td>for...of</td><td>Iterable values</td></tr>
+        <tr><td>for...in</td><td>Enumerable object keys</td></tr>
+        <tr><td>forEach</td><td>Callback on each array element</td></tr>
+        <tr><td>map</td><td>Transform array elements</td></tr>
+        <tr><td>filter</td><td>Select matching elements</td></tr>
+        <tr><td>reduce</td><td>Accumulate a single result</td></tr>
+    </table>
+
+    <h3>Syntax Review</h3>
+    <pre><code>for (let i = 0; i &lt; 5; i++) {}
+
+while (condition) {}
+
+do {} while (condition);
+
+for (const value of iterable) {}
+
+for (const key in object) {}
+
+array.forEach(callback);
+
+array.map(callback);
+
+array.filter(callback);
+
+array.reduce(callback, initialValue);</code></pre>
+</section>
+
+<!-- CHAPTER 24 -->
+<section class="card" id="lab">
+    <div class="section-number">24</div>
+    <h2>Interactive Loop Practice Lab</h2>
+
+    <h3>Multiplication Table Generator</h3>
+    <label for="tableNumber">Enter a number from 1 to 100:</label>
+    <input type="number" id="tableNumber" min="1" max="100" value="5">
+
+    <button id="tableButton">Generate Table</button>
+    <button id="clearButton" class="secondary">Clear Output</button>
+
+    <div class="output" id="tableOutput">Enter a number and click Generate.</div>
+
+    <h3>Even Number Generator</h3>
+    <label for="evenLimit">Generate even numbers up to:</label>
+    <input type="number" id="evenLimit" min="1" max="1000" value="20">
+
+    <button id="evenButton">Generate Even Numbers</button>
+    <div class="output" id="evenOutput">Output appears here.</div>
+
+    <h3>Factorial Calculator</h3>
+    <label for="factorialInput">Enter a whole number (0-170):</label>
+    <input type="number" id="factorialInput" min="0" max="170" value="5">
+
+    <button id="factorialButton">Calculate Factorial</button>
+    <div class="output" id="factorialOutput">Output appears here.</div>
+
+    <h3>Array Analyzer</h3>
+    <label for="arrayInput">Enter comma-separated numbers:</label>
+    <input type="text" id="arrayInput" value="10, 20, 5, 40, 15">
+
+    <button id="arrayButton">Analyze Array</button>
+    <div class="output" id="arrayOutput">Output appears here.</div>
+
+    <h3>Star Pattern Generator</h3>
+    <label for="starRows">Number of rows (1-20):</label>
+    <input type="number" id="starRows" min="1" max="20" value="5">
+
+    <button id="starButton">Generate Pattern</button>
+    <div class="output" id="starOutput">Output appears here.</div>
+</section>
+
+<!-- CHAPTER 25 -->
+<section class="card" id="quiz">
+    <div class="section-number">25</div>
+    <h2>JavaScript Loops Quiz</h2>
+
+    <p>Answer all questions and check your score.</p>
+
+    <form id="quizForm">
+
+        <div class="quiz-question">
+            <p>1. Which loop is commonly used when the iteration count is known?</p>
+            <label><input type="radio" name="q1" value="a"> while</label>
+            <label><input type="radio" name="q1" value="b"> for</label>
+            <label><input type="radio" name="q1" value="c"> switch</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>2. Which loop always executes its body at least once?</p>
+            <label><input type="radio" name="q2" value="a"> for</label>
+            <label><input type="radio" name="q2" value="b"> while</label>
+            <label><input type="radio" name="q2" value="c"> do...while</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>3. What does break do?</p>
+            <label><input type="radio" name="q3" value="a"> Exits the nearest loop</label>
+            <label><input type="radio" name="q3" value="b"> Skips one iteration</label>
+            <label><input type="radio" name="q3" value="c"> Restarts the loop</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>4. What does continue do?</p>
+            <label><input type="radio" name="q4" value="a"> Exits the whole program</label>
+            <label><input type="radio" name="q4" value="b"> Skips to the next iteration</label>
+            <label><input type="radio" name="q4" value="c"> Creates a new loop</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>5. Which loop iterates over iterable values?</p>
+            <label><input type="radio" name="q5" value="a"> for...in</label>
+            <label><input type="radio" name="q5" value="b"> for...of</label>
+            <label><input type="radio" name="q5" value="c"> if...else</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>6. What is the last index of an array of length 5?</p>
+            <label><input type="radio" name="q6" value="a"> 5</label>
+            <label><input type="radio" name="q6" value="b"> 4</label>
+            <label><input type="radio" name="q6" value="c"> 6</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>7. What is the result of a nested 3 × 3 loop?</p>
+            <label><input type="radio" name="q7" value="a"> 3 iterations</label>
+            <label><input type="radio" name="q7" value="b"> 6 iterations</label>
+            <label><input type="radio" name="q7" value="c"> 9 inner iterations</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>8. Which loop is appropriate for object property keys?</p>
+            <label><input type="radio" name="q8" value="a"> for...in</label>
+            <label><input type="radio" name="q8" value="b"> do...while</label>
+            <label><input type="radio" name="q8" value="c"> switch</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>9. Which method transforms each array element into a new array?</p>
+            <label><input type="radio" name="q9" value="a"> filter</label>
+            <label><input type="radio" name="q9" value="b"> map</label>
+            <label><input type="radio" name="q9" value="c"> find</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>10. Which keyword can exit a loop immediately?</p>
+            <label><input type="radio" name="q10" value="a"> continue</label>
+            <label><input type="radio" name="q10" value="b"> return</label>
+            <label><input type="radio" name="q10" value="c"> break</label>
+        </div>
+
+        <button type="submit">Check Quiz Score</button>
+        <button type="reset" class="secondary">Reset Quiz</button>
+
+    </form>
+
+    <div class="output" id="quizOutput">Your quiz score will appear here.</div>
+</section>
+
+<!-- CHAPTER 26 -->
+<section class="card">
+    <div class="section-number">26</div>
+    <h2>Final Practice Challenges</h2>
+
+    <ol>
+        <li>Print numbers from 1 to 100.</li>
+        <li>Print all even numbers from 1 to 100.</li>
+        <li>Print all odd numbers from 1 to 100.</li>
+        <li>Calculate the sum from 1 to 100.</li>
+        <li>Generate a multiplication table.</li>
+        <li>Calculate factorial using a loop.</li>
+        <li>Generate the Fibonacci sequence.</li>
+        <li>Check whether a number is prime.</li>
+        <li>Reverse a number.</li>
+        <li>Reverse a string.</li>
+        <li>Count vowels in a string.</li>
+        <li>Find the largest value in an array.</li>
+        <li>Find the smallest value in an array.</li>
+        <li>Calculate array average.</li>
+        <li>Remove duplicate array values.</li>
+        <li>Count the frequency of each value.</li>
+        <li>Generate a star triangle.</li>
+        <li>Generate a multiplication grid using nested loops.</li>
+        <li>Search for a value in an array using break.</li>
+        <li>Skip negative numbers using continue.</li>
+    </ol>
+
+    <div class="success">
+        Challenge: Solve these problems without looking at the solution.
+        Then test your code with different inputs.
+    </div>
+</section>
+
+<footer class="footer">
+    <h2>Chapter 06 Complete</h2>
+    <p>JavaScript Loops — Basic to Advanced</p>
+    <p>Learn • Understand • Practice • Build</p>
+    <p>Day 2 Learning Journey</p>
+</footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
